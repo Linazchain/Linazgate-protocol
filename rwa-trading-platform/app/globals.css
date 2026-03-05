@@ -558,3 +558,59 @@ body {
   background: rgba(239, 68, 68, 0.15);
   color: #ef4444;
 }
+
+/* ========== DARKER / GLASS OVERRIDES ========== */
+.header-container {
+  background: rgba(2, 8, 16, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(113, 156, 138, 0.15) !important;
+}
+
+.balance-card {
+  background: rgba(10, 24, 37, 0.5) !important; /* midnight-500 with opacity */
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(113, 156, 138, 0.2) !important;
+}
+
+.action-icon {
+  background: rgba(113, 156, 138, 0.08) !important;
+  backdrop-filter: blur(8px);
+}
+.action-icon.rewards { background: rgba(139, 92, 246, 0.08) !important; }
+.action-icon.referral { background: rgba(59, 130, 246, 0.08) !important; }
+.action-icon.earn { background: rgba(16, 185, 129, 0.08) !important; }
+.action-icon.deposit { background: rgba(245, 158, 11, 0.08) !important; }
+.action-icon.more { background: rgba(113, 156, 138, 0.08) !important; }
+
+.promo-banner {
+  background: rgba(139, 92, 246, 0.1) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(139, 92, 246, 0.2) !important;
+}
+
+.asset-row {
+  border-bottom: 1px solid rgba(113, 156, 138, 0.03) !important;
+}
+.asset-row:active {
+  background: rgba(113, 156, 138, 0.02) !important;
+}
+
+/* Darken text where appropriate */
+.tab-button.inactive {
+  color: #4b5563 !important; /* charcoal-300 */
+}
+.category-tab.inactive {
+  color: #4b5563 !important;
+}
+.section-title, .asset-symbol, .asset-price {
+  color: #e5e7eb !important; /* charcoal-200 */
+}
+.asset-name, .asset-fiat-price {
+  color: #6b7280 !important; /* charcoal-400 */
+}
+.balance-label, .pnl-label {
+  color: #9ca3af !important; /* charcoal-300 */
+}
+.total-balance {
+  color: #f3f4f6 !important;
+}
