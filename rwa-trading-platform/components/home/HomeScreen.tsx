@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Search, Bell, Eye, EyeOff, TrendingUp, Gift, Users, Wallet, MoreHorizontal, X, ChevronRight } from 'lucide-react';
+import { Menu, Search, Bell, Eye, TrendingUp, Gift, Users, Wallet, MoreHorizontal, X, ChevronRight } from 'lucide-react';
 
 const Header = () => (
   <header className="header-container">
@@ -99,7 +99,7 @@ const TrendingSection = () => (
   </>
 );
 
-const AssetRow = ({ symbol, name, price, fiatPrice, change, positive }: any) => (
+const AssetRow = ({ symbol, name, price, fiatPrice, change, positive }: AssetRowProps) => (
   <div className="asset-row">
     <div className="asset-left">
       <div className="asset-icon">{symbol[0]}</div>
@@ -132,4 +132,13 @@ export default function HomeScreen() {
       </div>
     </main>
   );
+}
+
+interface AssetRowProps {
+  symbol: string;
+  name: string;
+  price: string;
+  fiatPrice: string;
+  change: string;
+  positive: boolean;
 }
