@@ -37,7 +37,7 @@ export default function BalanceCard() {
 
       {/* PnL */}
       <div className="flex items-center gap-2">
-        <span className="text-sm text-midnight-400">Today's PNL</span>
+        <span className="text-sm text-midnight-400">TodayToday's PNLapos;s PNL</span>
         <span className="text-sm font-semibold text-red-400">
           {isBalanceVisible ? '-0.03797713 USDT' : '****'}
         </span>
