@@ -9,105 +9,64 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Sage (accent green-gray) - keep for highlights, but darker
-        sage: {
-          50: "#eef2f0",
-          100: "#d4e0d9",
-          200: "#bacedc",
-          300: "#8fb5a3",
-          400: "#719c8a",
-          500: "#5a8171",
-          600: "#47675a",
-          700: "#2f4d42",
-          800: "#1e332b",
-          900: "#0f1f1a", // darker base
-        },
-        // Midnight (primary dark background)
-        midnight: {
-          50: "#334e68",
-          100: "#2a4055",
-          200: "#1f3345",
-          300: "#172a3a",
-          400: "#0f1f2f",
-          500: "#0a1825",
-          600: "#07121d",
-          700: "#040d16",
-          800: "#020810",
-          900: "#00050a", // almost black
-        },
-        // Azure (accent blue) - keep bright for CTAs
-        azure: {
-          50: "#dbeafe",
-          100: "#bfdbfe",
-          200: "#93c5fd",
-          300: "#60a5fa",
-          400: "#3b82f6",
-          500: "#2563eb",
-          600: "#1d4ed8",
-          700: "#1e40af",
-          800: "#1e3a8a",
-          900: "#172554",
-        },
-        // Charcoal (neutral grays) - darker
-        charcoal: {
-          50: "#d1d5db",
-          100: "#9ca3af",
-          200: "#6b7280",
-          300: "#4b5563",
-          400: "#374151",
-          500: "#1f2937",
-          600: "#111827",
-          700: "#0b0f17",
-          800: "#06080f",
-          900: "#030407",
-        },
-        // Status colors remain the same but backgrounds more transparent
-        success: {
-          DEFAULT: "#10b981",
-          bg: "rgba(16, 185, 129, 0.05)",
-          border: "rgba(16, 185, 129, 0.2)",
-        },
-        warning: {
-          DEFAULT: "#f59e0b",
-          bg: "rgba(245, 158, 11, 0.05)",
-          border: "rgba(245, 158, 11, 0.2)",
-        },
-        error: {
-          DEFAULT: "#ef4444",
-          bg: "rgba(239, 68, 68, 0.05)",
-          border: "rgba(239, 68, 68, 0.2)",
-        },
-        info: {
-          DEFAULT: "#3b82f6",
-          bg: "rgba(59, 130, 246, 0.05)",
-          border: "rgba(59, 130, 246, 0.2)",
-        },
-        pending: {
-          DEFAULT: "#fbbf24",
-          bg: "rgba(251, 191, 36, 0.05)",
-        },
-        // Asset category colors remain for reference
-        asset: {
-          realestate: "#10b981",
-          commodities: "#f59e0b",
-          bonds: "#3b82f6",
-          equities: "#8b5cf6",
-          other: "#6b7280",
-        },
+        // Backgrounds
+        page: "#050608",
+        "glass-base": "rgba(20, 22, 26, 0.72)",
+        "glass-card": "rgba(22, 24, 30, 0.78)",
+        "lnc-bg": "rgba(22, 26, 34, 0.80)",
+        "btc-bg": "rgba(26, 22, 14, 0.80)",
+        "nav-bg": "rgba(6, 7, 9, 0.96)",
+
+        // Borders
+        "border-faint": "rgba(200, 210, 220, 0.06)",
+        "border-mid": "rgba(200, 210, 220, 0.10)",
+        "border-bright": "rgba(200, 210, 220, 0.14)",
+
+        // Text
+        "text-primary": "#d8dde4",
+        "text-secondary": "#707a88",
+        "text-muted": "#3a404c",
+
+        // Icon strokes
+        "icon-action": "#4a5a70",
+        "icon-lnc": "#3a4a5c",
+        "icon-btc": "#5a4020",
+        "icon-nav-active": "#707a88",
+        "icon-nav-inactive": "#3a404c",
+
+        // Accents
+        "positive": "#2a7a52",
+        "positive-glow": "rgba(42, 122, 82, 0.35)",
+        "positive-bg": "rgba(42, 122, 82, 0.08)",
+        "positive-border": "rgba(42, 122, 82, 0.15)",
+        "negative": "#6b2828",
+
+        // Inset highlights (for glass edges)
+        "highlight-strong": "rgba(220, 228, 240, 0.09)",
+        "highlight-mid": "rgba(220, 228, 240, 0.07)",
+        "highlight-faint": "rgba(220, 228, 240, 0.06)",
+        "highlight-side": "rgba(220, 228, 240, 0.04)",
+        "shadow-bottom-light": "rgba(0, 0, 0, 0.20)",
+        "shadow-bottom-mid": "rgba(0, 0, 0, 0.25)",
+
+        // Outer shadows
+        "shadow-phone": "rgba(0, 0, 0, 0.80)",
+        "shadow-card": "rgba(0, 0, 0, 0.50)",
+        "shadow-nav": "rgba(0, 0, 0, 0.40)",
+        "shadow-element": "rgba(0, 0, 0, 0.30)",
+        "shadow-icon": "rgba(0, 0, 0, 0.25)",
+
+        // Radial glows (will be used in CSS)
       },
-      // ... rest of config (spacing, fontSize, etc.) unchanged
-      spacing: { /* ... */ },
-      fontSize: { /* ... */ },
+      // ... (keep your existing spacing, fontSize, etc. – they are unchanged)
+      spacing: { /* ... your existing scale ... */ },
+      fontSize: { /* ... your existing scale ... */ },
       lineHeight: { /* ... */ },
       letterSpacing: { /* ... */ },
       fontFamily: { /* ... */ },
       backgroundImage: {
-        'gradient-primary': 'linear-gradient(135deg, #00050a 0%, #020810 100%)',
-        'gradient-card': 'linear-gradient(135deg, rgba(15, 31, 47, 0.4) 0%, rgba(2, 8, 16, 0.4) 100%)',
-        'gradient-accent': 'linear-gradient(135deg, #3b82f6 0%, #1e40af 100%)',
-        'gradient-sage': 'linear-gradient(135deg, #2f4d42 0%, #0f1f1a 100%)',
-        'gradient-success': 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-        'gradient-warning': 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+        // Keep gradients if you need them, or replace with new ones
+        'gradient-primary': 'linear-gradient(160deg, #1e2228 0%, #0e1014 50%, #0a0c10 100%)',
       },
     },
   },

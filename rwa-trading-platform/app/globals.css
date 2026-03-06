@@ -614,3 +614,164 @@ body {
 .total-balance {
   color: #f3f4f6 !important;
 }
+
+/* ========== LINAZ COLORS – PRECISE OVERRIDES ========== */
+body {
+  background: #050608 !important;
+}
+
+/* Header */
+.header-container {
+  background: rgba(20, 22, 26, 0.72) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(200, 210, 220, 0.10) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* Balance Card */
+.balance-card {
+  background: rgba(22, 24, 30, 0.78) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(200, 210, 220, 0.10) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.50) !important;
+  /* inset glass edge highlights */
+  box-shadow: inset 0 1px 0 rgba(220, 228, 240, 0.09),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+              0 8px 32px rgba(0, 0, 0, 0.50) !important;
+}
+
+/* Quick Action Icons – all use the same glass base */
+.action-icon {
+  background: rgba(20, 22, 26, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(200, 210, 220, 0.10) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25) !important;
+  /* inset glass edge */
+  box-shadow: inset 0 1px 0 rgba(220, 228, 240, 0.06),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.20),
+              0 4px 10px rgba(0, 0, 0, 0.25) !important;
+}
+/* Remove previous colored backgrounds */
+.action-icon.rewards,
+.action-icon.referral,
+.action-icon.earn,
+.action-icon.deposit,
+.action-icon.more {
+  background: rgba(20, 22, 26, 0.72) !important;
+}
+/* Icon strokes (SVG colors) – set via inline style or class; we'll add utility classes later if needed */
+
+/* Promo Banner – use glass with positive accent */
+.promo-banner {
+  background: rgba(20, 22, 26, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(42, 122, 82, 0.15) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30) !important;
+}
+.banner-button {
+  background: rgba(42, 122, 82, 0.08) !important;
+  border: 1px solid rgba(42, 122, 82, 0.15) !important;
+  color: #2a7a52 !important;
+}
+
+/* Asset Categories Tabs */
+.category-tab.active {
+  background: rgba(42, 122, 82, 0.08) !important;
+  border-color: rgba(42, 122, 82, 0.15) !important;
+  color: #2a7a52 !important;
+}
+.category-tab.inactive {
+  color: #3a404c !important;
+}
+
+/* Trending Tabs */
+.trending-tab.active {
+  color: #2a7a52 !important;
+}
+.trending-tab.active::after {
+  background: #2a7a52 !important;
+}
+
+/* Asset Rows */
+.asset-row {
+  border-bottom: 1px solid rgba(200, 210, 220, 0.06) !important;
+}
+.asset-row:active {
+  background: rgba(20, 22, 26, 0.72) !important;
+}
+
+/* Text Colors */
+.total-balance,
+.asset-symbol,
+.asset-price,
+.section-title {
+  color: #d8dde4 !important;
+}
+.balance-label,
+.asset-name,
+.asset-fiat-price,
+.action-label,
+.pnl-label {
+  color: #707a88 !important;
+}
+.balance-sub,
+.tagline,
+.inactive-nav {
+  color: #3a404c !important;
+}
+.pnl-value.positive {
+  color: #2a7a52 !important;
+}
+.pnl-value.negative {
+  color: #6b2828 !important;
+}
+.pnl-percentage.positive {
+  background: rgba(42, 122, 82, 0.08) !important;
+  color: #2a7a52 !important;
+}
+.pnl-percentage.negative {
+  background: rgba(107, 40, 40, 0.08) !important;
+  color: #6b2828 !important;
+}
+
+/* Icons – set stroke colors via inline style or add classes */
+/* You can add these utility classes if you want to control icon colors in JSX */
+.icon-action-stroke { color: #4a5a70; }
+.icon-lnc-stroke { color: #3a4a5c; }
+.icon-btc-stroke { color: #5a4020; }
+.icon-nav-active { color: #707a88; }
+.icon-nav-inactive { color: #3a404c; }
+
+/* Notification badge */
+.notification-badge {
+  background: #2a7a52 !important;
+  box-shadow: 0 0 0 2px #050608, 0 0 8px rgba(42, 122, 82, 0.35) !important;
+}
+
+/* Bottom nav (if you have one) */
+.bottom-nav {
+  background: rgba(6, 7, 9, 0.96) !important;
+  border-top: 1px solid rgba(200, 210, 220, 0.06) !important;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.40) !important;
+}
+
+/* Optional: Add the radial glow to the main container */
+main {
+  position: relative;
+  overflow: hidden;
+}
+main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(180,200,220,0.04) 0%, transparent 100%),
+              radial-gradient(ellipse 50% 25% at 20% 60%, rgba(160,180,200,0.02) 0%, transparent 100%),
+              radial-gradient(ellipse 60% 30% at 80% 80%, rgba(140,160,180,0.02) 0%, transparent 100%);
+  z-index: 0;
+}
+/* Ensure content appears above the glow */
+main > * {
+  position: relative;
+  z-index: 1;
+}
