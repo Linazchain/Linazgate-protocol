@@ -9,7 +9,15 @@ interface WalletConnectModalProps {
   onClose: () => void;
 }
 
-const wallets = [
+type WalletId = 'metamask' | 'walletconnect' | 'trust' | 'coinbase' | 'ledger' | 'trezor';
+
+interface WalletOption {
+  id: WalletId;
+  name: string;
+  icon: string;
+}
+
+const wallets: WalletOption[] = [
   { id: 'metamask', name: 'MetaMask', icon: '🦊' },
   { id: 'walletconnect', name: 'WalletConnect', icon: '🔗' },
   { id: 'trust', name: 'Trust Wallet', icon: '🛡️' },
@@ -19,18 +27,18 @@ const wallets = [
 ];
 
 export default function WalletConnectModal({ isOpen, onClose }: WalletConnectModalProps) {
-  const [connecting, setConnecting] = useState<string | null>(null);
+  const [connecting, setConnecting] = useState<WalletId | null>(null);
   const { connect, error } = useWalletStore();
 
   if (!isOpen) return null;
 
-  const handleConnect = async (walletId: string) => {
+  const handleConnect = async (walletId: WalletId) => {
     setConnecting(walletId);
     try {
-      await connect(walletId as any);
+      await connect(walletId);
       onClose();
     } catch (err) {
-      console.error(err);
+      console.error('Connection error:', err);
     } finally {
       setConnecting(null);
     }
