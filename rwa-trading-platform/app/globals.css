@@ -96,7 +96,7 @@
 
 body {
   background: var(--gradient-primary);
-  color: theme('colors.charcoal.100');
+  color: theme("colors.text-secondary");
   font-family: theme('fontFamily.sans');
   min-height: 100vh;
   padding-top: env(safe-area-inset-top);
