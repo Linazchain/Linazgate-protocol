@@ -1,3 +1,4 @@
+'use client';
 import { Menu, Bell, Headphones, ScanLine } from 'lucide-react';
 
 export default function HomeHeader() {

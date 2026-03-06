@@ -1,3 +1,4 @@
+'use client';
 interface AssetListItemProps {
   symbol: string;
   name: string;

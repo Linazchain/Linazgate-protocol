@@ -1,4 +1,5 @@
 'use client';
+'use client';
 
 import { Home, TrendingUp, ArrowRightLeft, Compass, Wallet } from 'lucide-react';
 import { usePathname } from 'next/navigation';
