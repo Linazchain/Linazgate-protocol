@@ -1,7 +1,9 @@
 'use client';
 import { Gift, Users, TrendingUp, ArrowDownLeft, Grid } from 'lucide-react';
 
-const actions = [
+type ActionColor = 'violet' | 'azure' | 'emerald' | 'amber' | 'sage';
+
+const actions: { icon: React.ElementType; label: string; color: ActionColor }[] = [
   { icon: Gift, label: 'Rewards Hub', color: 'violet' },
   { icon: Users, label: 'Referral', color: 'azure' },
   { icon: TrendingUp, label: 'Earn', color: 'emerald' },
@@ -9,7 +11,7 @@ const actions = [
   { icon: Grid, label: 'More', color: 'sage' },
 ];
 
-const colorClasses = {
+const colorClasses: Record<ActionColor, string> = {
   violet: 'bg-violet-500/15 text-violet-400',
   azure: 'bg-azure-500/15 text-azure-400',
   emerald: 'bg-emerald-500/15 text-emerald-400',
