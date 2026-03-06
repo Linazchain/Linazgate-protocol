@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import BottomNavigation from "@/components/navigation/BottomNavigation";
+import BottomNavigation from "@ui/components/navigation/BottomNavigation";
 
 const inter = Inter({ subsets: ["latin"] });
 
