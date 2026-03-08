@@ -1,66 +1,89 @@
 'use client';
-interface AssetListItemProps {
+import React from 'react';
+import { Star } from 'lucide-react';
+
+export interface Asset {
+  id: string;
   symbol: string;
   name: string;
-  icon: string;
+  iconBg: string;
+  iconText: string;
   price: number;
   fiatPrice: number;
   change24h: number;
-  onClick?: () => void;
+  volume24h?: number;
+  isFavorite?: boolean;
+  category?: 'crypto' | 'estate' | 'commodity' | 'bond' | 'equity';
 }
 
-export default function AssetListItem({
-  symbol,
-  name,
-  icon,
-  price,
-  fiatPrice,
-  change24h,
-  onClick,
-}: AssetListItemProps) {
-  const isPositive = change24h >= 0;
+interface AssetListItemProps {
+  asset: Asset;
+  onPress: (asset: Asset) => void;
+  onFavoriteToggle: (id: string) => void;
+  currency?: string;
+}
+
+const fmt = (n: number, d = 2) =>
+  new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+
+const fmtPrice = (n: number) => {
+  if (n >= 1000) return fmt(n, 2);
+  if (n >= 1) return fmt(n, 4);
+  return fmt(n, 6);
+};
+
+export const AssetListItem: React.FC<AssetListItemProps> = ({
+  asset, onPress, onFavoriteToggle, currency = 'USD',
+}) => {
+  const isPositive = asset.change24h >= 0;
 
   return (
-    <button
-      onClick={onClick}
-      className="w-full flex items-center justify-between p-3 border-b border-sage-500/5 hover:bg-sage-500/5 active:bg-sage-500/10 transition-colors"
+    <div
+      className="flex items-center gap-3 px-4 py-3 active:bg-midnight-800/60 transition-colors duration-150 cursor-pointer"
+      onClick={() => onPress(asset)}
     >
-      {/* Left Side */}
-      <div className="flex items-center gap-3">
-        {/* Icon */}
-        <div className="w-8 h-8 rounded-full bg-sage-500/10 flex items-center justify-center text-lg flex-shrink-0">
-          {icon}
-        </div>
+      {/* Favorite star */}
+      <button
+        className="flex-shrink-0 w-5 h-5 flex items-center justify-center"
+        onClick={e => { e.stopPropagation(); onFavoriteToggle(asset.id); }}
+        aria-label={asset.isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+      >
+        <Star
+          className={`w-4 h-4 transition-colors duration-200 ${
+            asset.isFavorite ? 'fill-amber-400 text-amber-400' : 'text-charcoal-700 hover:text-charcoal-500'
+          }`}
+        />
+      </button>
 
-        {/* Info */}
-        <div className="flex flex-col items-start gap-0.5">
-          <span className="text-sm font-semibold text-charcoal-50">
-            {symbol}
-          </span>
-          <span className="text-xs font-normal text-midnight-400">
-            {name}
-          </span>
-        </div>
+      {/* Asset icon */}
+      <div
+        className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold text-white"
+        style={{ background: asset.iconBg }}
+      >
+        {asset.iconText}
       </div>
 
-      {/* Right Side */}
-      <div className="flex flex-col items-end gap-0.5">
-        <span className="text-sm font-semibold text-charcoal-50">
-          {price.toFixed(2)}
-        </span>
-        <span className="text-xs font-normal text-midnight-400">
-          ₹{fiatPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-        </span>
+      {/* Symbol + name */}
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-semibold text-charcoal-100 leading-tight">{asset.symbol}</p>
+        <p className="text-xs text-charcoal-600 truncate">{asset.name}</p>
+      </div>
+
+      {/* Price + change */}
+      <div className="text-right flex-shrink-0">
+        <p className="text-sm font-semibold text-charcoal-100 font-mono">${fmtPrice(asset.price)}</p>
         <span
-          className={`text-xs font-semibold px-2 py-0.5 rounded-md ${
+          className={`text-xs font-medium px-1.5 py-0.5 rounded-md ${
             isPositive
-              ? 'bg-emerald-500/15 text-emerald-400'
-              : 'bg-red-500/15 text-red-400'
+              ? 'text-emerald-400 bg-emerald-500/10'
+              : 'text-red-400 bg-red-500/10'
           }`}
         >
-          {isPositive ? '+' : ''}{change24h.toFixed(2)}%
+          {isPositive ? '+' : ''}{fmt(asset.change24h)}%
         </span>
       </div>
-    </button>
+    </div>
   );
-}
+};
+
+export default AssetListItem;

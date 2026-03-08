@@ -1,5 +1,5 @@
-import HomeScreen from '@ui/components/home/HomeScreen';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
-  return <HomeScreen />;
+export default function RootPage() {
+  redirect('/home');
 }

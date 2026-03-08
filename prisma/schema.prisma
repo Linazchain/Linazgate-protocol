@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Asset {
+  id                String   @id @default(uuid())
+  tokenAddress      String   @unique
+  name              String
+  symbol            String
+  category          String
+  permissioned      Boolean  @default(false)
+  legitimacyScore   Int      @default(0)
+  riskLevel         String   @default("HIGH")
+  currentPrice      Float    @default(0)
+  volume24h         Float    @default(0)
+  liquiditySources  String[]
+  metadata          Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  trades            Trade[]
+  priceHistory      PriceHistory[]
+  
+  @@index([category])
+  @@index([permissioned])
+  @@index([legitimacyScore])
+}
+
+model Trade {
+  id            String   @id @default(uuid())
+  userAddress   String
+  assetAddress  String
+  asset         Asset    @relation(fields: [assetAddress], references: [tokenAddress])
+  tokenIn       String
+  tokenOut      String
+  amountIn      Float
+  amountOut     Float
+  fee           Float
+  txHash        String   @unique
+  blockNumber   Int
+  timestamp     DateTime @default(now())
+  
+  @@index([userAddress])
+  @@index([assetAddress])
+  @@index([timestamp])
+}
+
+model PriceHistory {
+  id           String   @id @default(uuid())
+  assetAddress String
+  asset        Asset    @relation(fields: [assetAddress], references: [tokenAddress])
+  price        Float
+  volume       Float    @default(0)
+  timestamp    DateTime @default(now())
+  
+  @@index([assetAddress, timestamp])
+}
+
+model User {
+  id              String   @id @default(uuid())
+  walletAddress   String   @unique
+  totalTrades     Int      @default(0)
+  totalVolume     Float    @default(0)
+  lastTradeAt     DateTime?
+  createdAt       DateTime @default(now())
+  
+  @@index([walletAddress])
+}

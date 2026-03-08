@@ -6,21 +6,39 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "clean": "rm -rf cache artifacts typechain-types"
+    "clean": "rm -rf cache artifacts typechain-types",
+    "backend:dev": "cd backend && npm run dev",
+    "db:migrate": "npx prisma migrate dev",
+    "db:studio": "npx prisma studio"
   },
   "devDependencies": {
-    "hardhat": "2.19.5",
-    "@nomicfoundation/hardhat-ethers": "3.0.5",
     "@nomicfoundation/hardhat-chai-matchers": "2.0.6",
+    "@nomicfoundation/hardhat-ethers": "3.0.5",
     "@nomicfoundation/hardhat-verify": "1.1.1",
+    "@openzeppelin/contracts": "5.0.2",
     "@typechain/ethers-v6": "0.4.3",
     "@typechain/hardhat": "8.0.3",
-    "typechain": "8.3.2",
-    "ethers": "6.10.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "autoprefixer": "^10.4.27",
     "chai": "4.3.10",
+    "dotenv": "^16.3.1",
+    "ethers": "6.10.0",
+    "hardhat": "2.19.5",
+    "nodemon": "^3.1.11",
+    "postcss": "^8.5.8",
+    "prisma": "^5.9.1",
+    "tailwindcss": "^3.4.0",
     "ts-node": "10.9.2",
-    "typescript": "5.3.3",
-    "@openzeppelin/contracts": "5.0.2",
-    "dotenv": "16.3.1"
+    "tsx": "^4.21.0",
+    "typechain": "8.3.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.9.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "lucide-react": "^0.344.0",
+    "zustand": "^4.5.2"
   }
 }

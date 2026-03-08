@@ -140,3 +140,38 @@ module.exports = {
   spacing, containers, safeAreas, breakpoints,
   transitions, pageTransitions,
 };
+
+// UI surface tokens — for inline styles that can't use Tailwind classes
+// (backdrop-filter, complex gradients, safe-areas)
+const ui = {
+  gradients: {
+    appBg:      'linear-gradient(135deg, #111827 0%, #0f1d2f 100%)',
+    cardGlass:  'linear-gradient(135deg, rgba(30,51,43,0.6) 0%, rgba(15,29,47,0.7) 100%)',
+    cardGlassLight: 'linear-gradient(135deg, rgba(30,51,43,0.3) 0%, rgba(15,29,47,0.3) 100%)',
+  },
+  surfaces: {
+    nav:      'rgba(15, 29, 47, 0.95)',
+    header:   'rgba(17, 24, 39, 0.92)',
+    drawer:   'rgba(15, 29, 47, 0.98)',
+    overlay:  'rgba(15, 29, 47, 0.97)',
+  },
+  borders: {
+    glassSubtle: 'rgba(113, 156, 138, 0.15)',
+    glass:       'rgba(113, 156, 138, 0.20)',
+    glassStrong: 'rgba(113, 156, 138, 0.25)',
+  },
+  glowShadow: '0 0 40px rgba(113,156,138,0.08), 0 20px 40px rgba(0,0,0,0.3)',
+};
+
+// rgba helpers for component inline styles
+const rgba = {
+  ask:     'rgba(239,68,68,0.08)',
+  bid:     'rgba(16,185,129,0.08)',
+  violet:  { bg15: 'rgba(139,92,246,0.15)', glow25: 'rgba(139,92,246,0.25)' },
+  azure:   { bg15: 'rgba(59,130,246,0.15)',  glow25: 'rgba(59,130,246,0.25)'  },
+  emerald: { bg15: 'rgba(16,185,129,0.15)',  glow25: 'rgba(16,185,129,0.25)'  },
+  amber:   { bg15: 'rgba(245,158,11,0.15)',  glow25: 'rgba(245,158,11,0.25)'  },
+  sage:    { bg15: 'rgba(113,156,138,0.15)', glow25: 'rgba(113,156,138,0.25)' },
+};
+
+module.exports = Object.assign(module.exports, { ui, rgba });

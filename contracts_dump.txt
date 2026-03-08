@@ -1,0 +1,281 @@
+]633;E;for file in contracts/*.sol;22c2613d-94f6-4400-bac9-546ddda7033e]633;C=== contracts/AssetRegistry.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract AssetRegistry {
+    struct Asset {
+        address token;
+        string name;
+        string symbol;
+        string category;
+        bool permissioned;
+        address[] liquiditySources;
+    }
+
+    mapping(address => Asset) public assets;
+    address[] public assetList;
+
+    event AssetRegistered(address indexed token, string name, string symbol, string category);
+
+    function registerAsset(
+        address _token,
+        string memory _name,
+        string memory _symbol,
+        string memory _category,
+        bool _permissioned,
+        address[] memory _liquiditySources
+    ) public {
+        require(_token != address(0), "Invalid token address");
+        require(assets[_token].token == address(0), "Asset already registered");
+
+        Asset storage newAsset = assets[_token];
+        newAsset.token = _token;
+        newAsset.name = _name;
+        newAsset.symbol = _symbol;
+        newAsset.category = _category;
+        newAsset.permissioned = _permissioned;
+
+        for (uint i = 0; i < _liquiditySources.length; i++) {
+            newAsset.liquiditySources.push(_liquiditySources[i]);
+        }
+
+        assetList.push(_token);
+        emit AssetRegistered(_token, _name, _symbol, _category);
+    }
+
+    function getAsset(address _token) public view returns (Asset memory) {
+        return assets[_token];
+    }
+
+    function getAllAssets() public view returns (Asset[] memory) {
+        Asset[] memory allAssets = new Asset[](assetList.length);
+        for (uint i = 0; i < assetList.length; i++) {
+            allAssets[i] = assets[assetList[i]];
+        }
+        return allAssets;
+    }
+
+    function isRegistered(address _token) public view returns (bool) {
+        return assets[_token].token != address(0);
+    }
+}
+
+=== contracts/FeeModule.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract FeeModule {
+    address public treasury;
+    uint256 public protocolFeeBps = 5; // 0.05% initially (5 basis points)
+    
+    event FeeCollected(address indexed token, uint256 amount, address indexed payer);
+    event FeeRateUpdated(uint256 oldRate, uint256 newRate);
+    
+    constructor(address _treasury) {
+        require(_treasury != address(0), "Invalid treasury address");
+        treasury = _treasury;
+    }
+    
+    function calculateFee(uint256 amount) public view returns (uint256) {
+        return (amount * protocolFeeBps) / 10000;
+    }
+    
+    function collectFee(address token, uint256 amount) public returns (uint256) {
+        uint256 fee = calculateFee(amount);
+        if (fee > 0) {
+            emit FeeCollected(token, fee, msg.sender);
+        }
+        return fee;
+    }
+    
+    function updateFeeRate(uint256 newFeeBps) public {
+        require(newFeeBps <= 25, "Fee too high"); // Max 0.25%
+        uint256 oldRate = protocolFeeBps;
+        protocolFeeBps = newFeeBps;
+        emit FeeRateUpdated(oldRate, newFeeBps);
+    }
+    
+    function setTreasury(address newTreasury) public {
+        require(newTreasury != address(0), "Invalid treasury address");
+        treasury = newTreasury;
+    }
+}
+
+=== contracts/ILiquidityAdapter.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+interface ILiquidityAdapter {
+    function getPrice(address token) external view returns (uint256);
+    function swap(address user, address tokenIn, address tokenOut, uint256 amountIn) external returns (uint256 amountOut);
+}
+
+=== contracts/LegitimacyModule.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract LegitimacyModule {
+    struct Score {
+        uint256 score;
+        string riskLevel;
+        uint256 lastUpdated;
+    }
+
+    mapping(address => Score) public scores;
+    uint256 public minThreshold = 40;
+
+    event LegitimacyChecked(address indexed asset, uint256 score, bool permitted);
+    event ScoreUpdated(address indexed asset, uint256 score, string riskLevel);
+
+    function setLegitimacyScore(address _asset, uint256 _score) public {
+        string memory risk = "HIGH";
+        if (_score >= 80) risk = "LOW";
+        else if (_score >= 60) risk = "MEDIUM";
+
+        scores[_asset] = Score({
+            score: _score,
+            riskLevel: risk,
+            lastUpdated: block.timestamp
+        });
+
+        emit ScoreUpdated(_asset, _score, risk);
+    }
+
+    // ✅ PURE DECISION FUNCTION
+    function isTradePermitted(address _asset) public view returns (bool) {
+        return (
+            scores[_asset].lastUpdated > 0 &&
+            scores[_asset].score >= minThreshold
+        );
+    }
+
+    // ✅ OPTIONAL EVENT EMITTER (CALLED BY ROUTER IF NEEDED)
+    function emitLegitimacyCheck(address _asset) external {
+        bool permitted = isTradePermitted(_asset);
+        emit LegitimacyChecked(_asset, scores[_asset].score, permitted);
+    }
+
+    function getLegitimacyScore(address _asset) public view returns (Score memory) {
+        return scores[_asset];
+    }
+}
+
+=== contracts/MockPAXG.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+contract MockPAXG is ERC20 {
+    constructor() ERC20("Mock Paxos Gold", "mPAXG") {
+        _mint(msg.sender, 1000 * 10 ** decimals());
+    }
+}
+
+=== contracts/MockPool.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+
+contract MockPool {
+    address public tokenA;
+    address public tokenB;
+
+    constructor(address _tokenA, address _tokenB) {
+        tokenA = _tokenA;
+        tokenB = _tokenB;
+    }
+
+    // Simple 1:1 swap for testing Phase 0
+    function swap(address to, bool, int256 amountSpecified, uint160, bytes calldata) external returns (int256, int256) {
+        IERC20(tokenB).transfer(to, uint256(amountSpecified));
+        return (amountSpecified, amountSpecified);
+    }
+}
+
+=== contracts/MockUSDC.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+contract MockUSDC is ERC20 {
+    constructor() ERC20("Mock USDC", "mUSDC") {
+        _mint(msg.sender, 1000000 * 10 ** decimals());
+    }
+    function mint(address to, uint256 amount) public {
+        _mint(to, amount);
+    }
+}
+
+=== contracts/MockUniversalAdapter.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+import "./ILiquidityAdapter.sol";
+
+contract MockUniversalAdapter is ILiquidityAdapter {
+    // Mapping token address to price (6 decimals for USDC parity)
+    mapping(address => uint256) public assetPrices;
+
+    constructor() {
+        // Initial Mock Prices
+        // USDY (T-Bill): $1.00
+        assetPrices[0x185fcDd05F02d92305818221a2abCA23e8779A6c] = 1 * 10**6;
+        // PAXG (Gold): $2000.00
+        assetPrices[0x204f641071e814e0712C585B6F4a6678DaacA113] = 2000 * 10**6;
+        // SLVR (Silver): $25.00
+        assetPrices[0x742d35Cc6634C0532925a3b844Bc454e4438f44e] = 25 * 10**6;
+    }
+
+    function setPrice(address token, uint256 price) external {
+        assetPrices[token] = price;
+    }
+
+    function getPrice(address token) external view override returns (uint256) {
+        uint256 price = assetPrices[token];
+        require(price > 0, "Oracle: Price not set for asset");
+        return price;
+    }
+
+    function swap(address, address, address tokenOut, uint256 amountIn) external view override returns (uint256) {
+        uint256 price = assetPrices[tokenOut];
+        require(price > 0, "Liquidity: No pool for asset");
+        
+        // Return amount in 18 decimals (standard for RWAs)
+        return (amountIn * 10**18) / price; 
+    }
+}
+
+=== contracts/TradeRouter.sol ===
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "./AssetRegistry.sol";
+import "./LegitimacyModule.sol";
+import "./ILiquidityAdapter.sol";
+
+contract TradeRouter {
+    AssetRegistry public assetRegistry;
+    LegitimacyModule public legitimacyModule;
+    ILiquidityAdapter public adapter;
+
+    uint256 public feeBps = 10; // 0.1%
+    address public treasury;
+
+    event TradeExecuted(address indexed user, address indexed asset, uint256 amountIn, uint256 amountOut, uint256 fee);
+
+    constructor(address _registry, address _legitimacy, address _treasury, address _adapter) {
+        assetRegistry = AssetRegistry(_registry);
+        legitimacyModule = LegitimacyModule(_legitimacy);
+        treasury = _treasury;
+        adapter = ILiquidityAdapter(_adapter);
+    }
+
+    function executeTrade(address _user, address _tokenIn, address _tokenOut, uint256 _amountIn) external {
+        require(assetRegistry.isRegistered(_tokenOut), "RWA not registered");
+        require(legitimacyModule.isTradePermitted(_tokenOut), "LinazGate: HIGH RISK");
+
+        uint256 price = adapter.getPrice(_tokenOut);
+        uint256 amountOut = adapter.swap(_user, _tokenIn, _tokenOut, _amountIn);
+        uint256 fee = (_amountIn * feeBps) / 10000;
+
+        emit TradeExecuted(_user, _tokenOut, _amountIn, amountOut, fee);
+    }
+}
+

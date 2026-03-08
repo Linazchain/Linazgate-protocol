@@ -1,0 +1,11 @@
+{
+  "name": "linazgate-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.9.1"
+  }
+}

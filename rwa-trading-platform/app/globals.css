@@ -1,3 +1,97 @@
-@import '../design-system/globals.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* Any app-specific global styles can go here, but avoid component overrides */
+/* ── CSS Custom Properties ── */
+:root {
+  --bg-primary: linear-gradient(135deg, #111827 0%, #0f1d2f 100%);
+  --safe-area-top: env(safe-area-inset-top);
+  --safe-area-bottom: env(safe-area-inset-bottom);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono), 'JetBrains Mono', monospace;
+}
+
+/* ── Base ── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-charcoal-900 text-charcoal-100;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+
+  /* Hide scrollbars globally on mobile */
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; -ms-overflow-style: none; }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid theme('colors.azure.500');
+    outline-offset: 2px;
+  }
+}
+
+/* ── Components ── */
+@layer components {
+  .glass-card {
+    background: linear-gradient(135deg, rgba(30, 51, 43, 0.3) 0%, rgba(15, 29, 47, 0.3) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(113, 156, 138, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(15, 29, 47, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-0.5;
+  }
+
+  .active-press {
+    @apply transition-transform duration-75 active:scale-95;
+  }
+
+  /* Safe area helpers */
+  .safe-top    { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* Shimmer skeleton animation */
+  .shimmer {
+    background: linear-gradient(90deg,
+      rgba(30, 41, 59, 0) 0%,
+      rgba(30, 41, 59, 0.8) 50%,
+      rgba(30, 41, 59, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+}
+
+/* ── Utilities ── */
+@layer utilities {
+  .font-mono { font-family: var(--font-mono); }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Numeric tabular figures for price columns */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Touch target helper */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

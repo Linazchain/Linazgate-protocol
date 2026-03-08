@@ -1,28 +1,50 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import BottomNavigation from "@ui/components/navigation/BottomNavigation";
+import type { Metadata, Viewport } from 'next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import { ToastProvider } from '@/components/shared/ToastContainer';
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: "RWA Trading Platform",
-  description: "Silver Sage Edition – Trade Real World Assets",
+  title: 'RWA Trading Platform',
+  description: 'Trade real-world assets on-chain. No KYC. Instant settlement.',
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'RWA Trading',
+  },
+  icons: {
+    apple: '/icons/apple-touch-icon.png',
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  themeColor: '#111827',
+  viewportFit: 'cover',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} antialiased`}>
-        {/* Main content with padding bottom to avoid overlap with fixed nav */}
-        <div style={{ paddingBottom: '80px' }}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="font-sans antialiased">
+        <ToastProvider>
           {children}
-        </div>
-        <BottomNavigation />
+        </ToastProvider>
       </body>
     </html>
   );
