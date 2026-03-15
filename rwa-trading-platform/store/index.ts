@@ -1,0 +1,9 @@
+export { useUIStore }        from './slices/uiSlice';
+export { usePortfolioStore } from './slices/portfolioSlice';
+export { useMarketStore }    from './slices/marketSlice';
+export { useTradeStore }     from './slices/tradeSlice';
+export { useWalletStore }    from './slices/walletSlice';
+export { useDiscoverStore }  from './slices/discoverSlice';
+export { useUserStore }      from './slices/userSlice';
+export { useRampStore }      from './slices/rampSlice';
+export { useAuthStore }      from './slices/authSlice';

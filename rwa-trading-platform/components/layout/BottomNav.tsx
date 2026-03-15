@@ -1,87 +1,82 @@
 'use client';
-import tokens from '@/design-system/tailwind-tokens';
 import React from 'react';
-import { Home, TrendingUp, ArrowRightLeft, Compass, Wallet } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  IconHome, IconChartBar, IconArrowsExchange,
+  IconCompass, IconWallet,
+} from '@tabler/icons-react';
+import { Text } from '@/components/primitives';
+import type { TabId } from '@/types';
 
-export type NavTab = 'home' | 'markets' | 'trade' | 'discover' | 'wallet';
-
-interface NavItem {
-  id: NavTab;
+interface NavTab {
+  id:    TabId;
   label: string;
-  icon: React.ReactNode;
-  badge?: number;
+  path:  string;
+  icon:  React.ComponentType<{ size?: number | string; stroke?: number | string }>;
+  isCta?: boolean;
 }
 
-const navItems: NavItem[] = [
-  { id: 'home',     label: 'Home',     icon: <Home className="w-5 h-5" /> },
-  { id: 'markets',  label: 'Markets',  icon: <TrendingUp className="w-5 h-5" /> },
-  { id: 'trade',    label: 'Trade',    icon: <ArrowRightLeft className="w-5 h-5" /> },
-  { id: 'discover', label: 'Discover', icon: <Compass className="w-5 h-5" /> },
-  { id: 'wallet',   label: 'Wallet',   icon: <Wallet className="w-5 h-5" /> },
+const TABS: NavTab[] = [
+  { id: 'home',     label: 'Home',     path: '/home',     icon: IconHome             },
+  { id: 'markets',  label: 'Markets',  path: '/markets',  icon: IconChartBar         },
+  { id: 'trade',    label: 'Trade',    path: '/trade',    icon: IconArrowsExchange, isCta: true },
+  { id: 'discover', label: 'Discover', path: '/discover', icon: IconCompass          },
+  { id: 'wallet',   label: 'Wallet',   path: '/wallet',   icon: IconWallet           },
 ];
 
-interface BottomNavProps {
-  active: NavTab;
-  onChange: (tab: NavTab) => void;
-  badges?: Partial<Record<NavTab, number>>;
-}
+export const BottomNav: React.FC = () => {
+  const pathname = usePathname();
 
-export const BottomNav: React.FC<BottomNavProps> = ({ active, onChange, badges = {} }) => (
-  <nav
-    className="fixed bottom-0 left-0 right-0 z-40 flex items-stretch border-t border-midnight-700/60"
-    style={{
-      height: 'calc(80px + env(safe-area-inset-bottom))',
-      background: tokens.ui.surfaces.nav,
-      backdropFilter: 'blur(20px)',
-      paddingBottom: 'env(safe-area-inset-bottom)',
-    }}
-  >
-    {navItems.map(item => {
-      const isActive = item.id === active;
-      const badgeCount = badges[item.id] ?? 0;
+  return (
+    <nav
+      className="fixed bottom-0 left-0 right-0 z-sticky glass-nav"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      aria-label="Main navigation"
+    >
+      <div className="flex items-center justify-around px-2 h-16">
+        {TABS.map(tab => {
+          const active  = pathname.startsWith(tab.path);
+          const TabIcon = tab.icon;
 
-      return (
-        <button
-          key={item.id}
-          onClick={() => onChange(item.id)}
-          className={[
-            'relative flex-1 flex flex-col items-center justify-center gap-1 pt-2',
-            'transition-all duration-200 active:scale-95',
-          ].join(' ')}
-          aria-label={item.label}
-          aria-current={isActive ? 'page' : undefined}
-        >
-          {/* Active indicator bar */}
-          <span
-            className={[
-              'absolute top-0 left-1/2 -translate-x-1/2 h-0.5 rounded-full transition-all duration-300',
-              isActive ? 'w-8 bg-gradient-to-r from-sage-400 to-sage-600 shadow-glow-sage' : 'w-0 bg-transparent',
-            ].join(' ')}
-          />
+          if (tab.isCta) {
+            return (
+              <Link key={tab.id} href={tab.path}
+                aria-label={tab.label}
+                aria-current={active ? 'page' : undefined}
+                className="flex flex-col items-center gap-1 -mt-4"
+              >
+                <span
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all active:scale-95"
+                  style={{
+                    background:           active ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.08)',
+                    border:               '1px solid rgba(255,255,255,0.15)',
+                    backdropFilter:       'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    color:                active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  }}
+                >
+                  <TabIcon size={22} stroke={active ? 2 : 1.75} />
+                </span>
+                <Text variant="micro" color={active ? 'primary' : 'tertiary'}>{tab.label}</Text>
+              </Link>
+            );
+          }
 
-          {/* Icon + badge */}
-          <span className="relative">
-            <span className={isActive ? 'text-sage-400' : 'text-charcoal-500'}>
-              {item.icon}
-            </span>
-            {badgeCount > 0 && (
-              <span className="absolute -top-1 -right-1.5 min-w-[16px] h-4 px-1 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center leading-none">
-                {badgeCount > 99 ? '99+' : badgeCount}
-              </span>
-            )}
-          </span>
-
-          {/* Label */}
-          <span className={[
-            'text-[10px] font-medium tracking-wide transition-colors duration-200',
-            isActive ? 'text-sage-400' : 'text-charcoal-600',
-          ].join(' ')}>
-            {item.label}
-          </span>
-        </button>
-      );
-    })}
-  </nav>
-);
-
+          return (
+            <Link key={tab.id} href={tab.path}
+              aria-label={tab.label}
+              aria-current={active ? 'page' : undefined}
+              className="flex flex-col items-center gap-1 w-14 h-14 justify-center rounded-xl transition-all"
+              style={{ color: active ? 'var(--text-primary)' : 'var(--text-muted)' }}
+            >
+              <TabIcon size={22} stroke={active ? 2 : 1.5} />
+              <Text variant="micro" color={active ? 'primary' : 'tertiary'}>{tab.label}</Text>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+};
 export default BottomNav;

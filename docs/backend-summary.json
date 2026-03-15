@@ -1,0 +1,845 @@
+{
+  "total_files": 168,
+  "files": [
+    {
+      "path": "BACKEND_ANALYSIS.md",
+      "lines": 366,
+      "size_bytes": 15859
+    },
+    {
+      "path": "PROOF.md",
+      "lines": 27,
+      "size_bytes": 1199
+    },
+    {
+      "path": "README.md",
+      "lines": 1,
+      "size_bytes": 20
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/interfaces/draft-IERC6093.sol/IERC1155Errors.dbg.json",
+      "lines": 4,
+      "size_bytes": 111
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/interfaces/draft-IERC6093.sol/IERC1155Errors.json",
+      "lines": 113,
+      "size_bytes": 2369
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/interfaces/draft-IERC6093.sol/IERC20Errors.dbg.json",
+      "lines": 4,
+      "size_bytes": 111
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/interfaces/draft-IERC6093.sol/IERC20Errors.json",
+      "lines": 97,
+      "size_bytes": 2014
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/interfaces/draft-IERC6093.sol/IERC721Errors.dbg.json",
+      "lines": 4,
+      "size_bytes": 111
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/interfaces/draft-IERC6093.sol/IERC721Errors.json",
+      "lines": 114,
+      "size_bytes": 2327
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/token/ERC20/ERC20.sol/ERC20.dbg.json",
+      "lines": 4,
+      "size_bytes": 114
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/token/ERC20/ERC20.sol/ERC20.json",
+      "lines": 319,
+      "size_bytes": 6486
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/token/ERC20/IERC20.sol/IERC20.dbg.json",
+      "lines": 4,
+      "size_bytes": 114
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/token/ERC20/IERC20.sol/IERC20.json",
+      "lines": 194,
+      "size_bytes": 3995
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol/IERC20Metadata.dbg.json",
+      "lines": 4,
+      "size_bytes": 117
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol/IERC20Metadata.json",
+      "lines": 233,
+      "size_bytes": 4764
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/utils/Context.sol/Context.dbg.json",
+      "lines": 4,
+      "size_bytes": 111
+    },
+    {
+      "path": "artifacts/@openzeppelin/contracts/utils/Context.sol/Context.json",
+      "lines": 10,
+      "size_bytes": 244
+    },
+    {
+      "path": "artifacts/build-info/16cd0a784a4730f1c10980732ee22c86.json",
+      "lines": 1,
+      "size_bytes": 830847
+    },
+    {
+      "path": "artifacts/build-info/3d1e23cc28c0033a1eeb1313a42afbdc.json",
+      "lines": 1,
+      "size_bytes": 489872
+    },
+    {
+      "path": "artifacts/build-info/71f3d359985985aedc85e0c0dbf8fcbc.json",
+      "lines": 1,
+      "size_bytes": 116016
+    },
+    {
+      "path": "artifacts/build-info/728684b9eae8a63e67be45847682ba01.json",
+      "lines": 1,
+      "size_bytes": 702324
+    },
+    {
+      "path": "artifacts/build-info/90a1566cff12d2fb5dd15a7c5322065f.json",
+      "lines": 1,
+      "size_bytes": 583197
+    },
+    {
+      "path": "artifacts/build-info/f4ad999887e3f43b24be813559afd956.json",
+      "lines": 1,
+      "size_bytes": 1089592
+    },
+    {
+      "path": "artifacts/contracts/AssetRegistry.sol/AssetRegistry.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/AssetRegistry.sol/AssetRegistry.json",
+      "lines": 253,
+      "size_bytes": 35074
+    },
+    {
+      "path": "artifacts/contracts/FeeModule.sol/FeeModule.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/FeeModule.sol/FeeModule.json",
+      "lines": 161,
+      "size_bytes": 11468
+    },
+    {
+      "path": "artifacts/contracts/ILiquidityAdapter.sol/ILiquidityAdapter.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/ILiquidityAdapter.sol/ILiquidityAdapter.json",
+      "lines": 64,
+      "size_bytes": 1345
+    },
+    {
+      "path": "artifacts/contracts/LegitimacyModule.sol/LegitimacyModule.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/LegitimacyModule.sol/LegitimacyModule.json",
+      "lines": 189,
+      "size_bytes": 17052
+    },
+    {
+      "path": "artifacts/contracts/MockPAXG.sol/MockPAXG.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/MockPAXG.sol/MockPAXG.json",
+      "lines": 324,
+      "size_bytes": 26528
+    },
+    {
+      "path": "artifacts/contracts/MockPool.sol/MockPool.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/MockPool.sol/MockPool.json",
+      "lines": 97,
+      "size_bytes": 7625
+    },
+    {
+      "path": "artifacts/contracts/MockUSDC.sol/MockUSDC.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/MockUSDC.sol/MockUSDC.json",
+      "lines": 342,
+      "size_bytes": 27632
+    },
+    {
+      "path": "artifacts/contracts/MockUniversalAdapter.sol/MockUniversalAdapter.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/MockUniversalAdapter.sol/MockUniversalAdapter.json",
+      "lines": 106,
+      "size_bytes": 9062
+    },
+    {
+      "path": "artifacts/contracts/TradeRouter.sol/TradeRouter.dbg.json",
+      "lines": 4,
+      "size_bytes": 105
+    },
+    {
+      "path": "artifacts/contracts/TradeRouter.sol/TradeRouter.json",
+      "lines": 167,
+      "size_bytes": 15513
+    },
+    {
+      "path": "backend/package.json",
+      "lines": 11,
+      "size_bytes": 183
+    },
+    {
+      "path": "backend/src/routes/assets.ts",
+      "lines": 45,
+      "size_bytes": 1314
+    },
+    {
+      "path": "backend/src/routes/prices.ts",
+      "lines": 29,
+      "size_bytes": 893
+    },
+    {
+      "path": "backend/src/routes/stats.ts",
+      "lines": 20,
+      "size_bytes": 604
+    },
+    {
+      "path": "backend/src/routes/trades.ts",
+      "lines": 37,
+      "size_bytes": 1002
+    },
+    {
+      "path": "backend/src/server.ts",
+      "lines": 38,
+      "size_bytes": 963
+    },
+    {
+      "path": "backend/src/services/blockchain.ts",
+      "lines": 51,
+      "size_bytes": 1692
+    },
+    {
+      "path": "backend/tsconfig.json",
+      "lines": 11,
+      "size_bytes": 203
+    },
+    {
+      "path": "cache/solidity-files-cache.json",
+      "lines": 530,
+      "size_bytes": 13576
+    },
+    {
+      "path": "contracts/AssetRegistry.sol",
+      "lines": 60,
+      "size_bytes": 1815
+    },
+    {
+      "path": "contracts/FeeModule.sol",
+      "lines": 39,
+      "size_bytes": 1290
+    },
+    {
+      "path": "contracts/ILiquidityAdapter.sol",
+      "lines": 7,
+      "size_bytes": 283
+    },
+    {
+      "path": "contracts/LegitimacyModule.sol",
+      "lines": 48,
+      "size_bytes": 1453
+    },
+    {
+      "path": "contracts/MockPAXG.sol",
+      "lines": 8,
+      "size_bytes": 256
+    },
+    {
+      "path": "contracts/MockPool.sol",
+      "lines": 19,
+      "size_bytes": 587
+    },
+    {
+      "path": "contracts/MockUSDC.sol",
+      "lines": 11,
+      "size_bytes": 341
+    },
+    {
+      "path": "contracts/MockUniversalAdapter.sol",
+      "lines": 36,
+      "size_bytes": 1322
+    },
+    {
+      "path": "contracts/TradeRouter.sol",
+      "lines": 35,
+      "size_bytes": 1324
+    },
+    {
+      "path": "deploy-mainnet.sh",
+      "lines": 31,
+      "size_bytes": 734
+    },
+    {
+      "path": "deployment-manifest.json",
+      "lines": 14,
+      "size_bytes": 517
+    },
+    {
+      "path": "frontend/README.md",
+      "lines": 73,
+      "size_bytes": 2555
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "lines": 23,
+      "size_bytes": 616
+    },
+    {
+      "path": "frontend/package.json",
+      "lines": 30,
+      "size_bytes": 709
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "lines": 35,
+      "size_bytes": 903
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "lines": 10,
+      "size_bytes": 230
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "lines": 28,
+      "size_bytes": 732
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "lines": 7,
+      "size_bytes": 119
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "lines": 26,
+      "size_bytes": 653
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "lines": 7,
+      "size_bytes": 161
+    },
+    {
+      "path": "frontend-production/.vercel/project.json",
+      "lines": 1,
+      "size_bytes": 124
+    },
+    {
+      "path": "frontend-production/README.md",
+      "lines": 36,
+      "size_bytes": 1450
+    },
+    {
+      "path": "frontend-production/app/layout.tsx",
+      "lines": 24,
+      "size_bytes": 710
+    },
+    {
+      "path": "frontend-production/app/markets/page.tsx",
+      "lines": 85,
+      "size_bytes": 2701
+    },
+    {
+      "path": "frontend-production/app/page.tsx",
+      "lines": 31,
+      "size_bytes": 1135
+    },
+    {
+      "path": "frontend-production/app/providers.tsx",
+      "lines": 26,
+      "size_bytes": 671
+    },
+    {
+      "path": "frontend-production/components/home/AssetListItem.tsx",
+      "lines": 20,
+      "size_bytes": 1164
+    },
+    {
+      "path": "frontend-production/components/home/BalanceCard.tsx",
+      "lines": 27,
+      "size_bytes": 1605
+    },
+    {
+      "path": "frontend-production/components/home/PromoBanner.tsx",
+      "lines": 22,
+      "size_bytes": 1282
+    },
+    {
+      "path": "frontend-production/components/home/QuickActions.tsx",
+      "lines": 24,
+      "size_bytes": 1059
+    },
+    {
+      "path": "frontend-production/components/layout/BottomNav.tsx",
+      "lines": 46,
+      "size_bytes": 1700
+    },
+    {
+      "path": "frontend-production/components/layout/Navigation.tsx",
+      "lines": 52,
+      "size_bytes": 1903
+    },
+    {
+      "path": "frontend-production/components/layout/TopHeader.tsx",
+      "lines": 51,
+      "size_bytes": 1857
+    },
+    {
+      "path": "frontend-production/components/ui/Button.tsx",
+      "lines": 28,
+      "size_bytes": 920
+    },
+    {
+      "path": "frontend-production/components/ui/Card.tsx",
+      "lines": 7,
+      "size_bytes": 264
+    },
+    {
+      "path": "frontend-production/eslint.config.mjs",
+      "lines": 18,
+      "size_bytes": 465
+    },
+    {
+      "path": "frontend-production/lib/constants/abis.ts",
+      "lines": 23,
+      "size_bytes": 1117
+    },
+    {
+      "path": "frontend-production/lib/constants/contracts.ts",
+      "lines": 9,
+      "size_bytes": 376
+    },
+    {
+      "path": "frontend-production/lib/utils/api.ts",
+      "lines": 26,
+      "size_bytes": 913
+    },
+    {
+      "path": "frontend-production/next-env.d.ts",
+      "lines": 6,
+      "size_bytes": 251
+    },
+    {
+      "path": "frontend-production/next.config.ts",
+      "lines": 8,
+      "size_bytes": 156
+    },
+    {
+      "path": "frontend-production/package.json",
+      "lines": 33,
+      "size_bytes": 755
+    },
+    {
+      "path": "frontend-production/postcss.config.mjs",
+      "lines": 7,
+      "size_bytes": 94
+    },
+    {
+      "path": "frontend-production/tailwind.config.ts",
+      "lines": 68,
+      "size_bytes": 1603
+    },
+    {
+      "path": "frontend-production/tsconfig.json",
+      "lines": 34,
+      "size_bytes": 666
+    },
+    {
+      "path": "hardhat.config.ts",
+      "lines": 41,
+      "size_bytes": 1003
+    },
+    {
+      "path": "linazchain-wallet/.eslintrc.json",
+      "lines": 3,
+      "size_bytes": 61
+    },
+    {
+      "path": "linazchain-wallet/.vercel/project.json",
+      "lines": 1,
+      "size_bytes": 114
+    },
+    {
+      "path": "linazchain-wallet/README.md",
+      "lines": 36,
+      "size_bytes": 1450
+    },
+    {
+      "path": "linazchain-wallet/app/discover/page.tsx",
+      "lines": 47,
+      "size_bytes": 2101
+    },
+    {
+      "path": "linazchain-wallet/app/layout.tsx",
+      "lines": 17,
+      "size_bytes": 464
+    },
+    {
+      "path": "linazchain-wallet/app/markets/[symbol]/page.tsx",
+      "lines": 78,
+      "size_bytes": 3552
+    },
+    {
+      "path": "linazchain-wallet/app/markets/page.tsx",
+      "lines": 46,
+      "size_bytes": 2226
+    },
+    {
+      "path": "linazchain-wallet/app/page.tsx",
+      "lines": 44,
+      "size_bytes": 2552
+    },
+    {
+      "path": "linazchain-wallet/app/trade/page.tsx",
+      "lines": 24,
+      "size_bytes": 788
+    },
+    {
+      "path": "linazchain-wallet/app/wallet/page.tsx",
+      "lines": 32,
+      "size_bytes": 1077
+    },
+    {
+      "path": "linazchain-wallet/components/Web3Provider.tsx",
+      "lines": 48,
+      "size_bytes": 1414
+    },
+    {
+      "path": "linazchain-wallet/components/layout/BottomNav.tsx",
+      "lines": 26,
+      "size_bytes": 1109
+    },
+    {
+      "path": "linazchain-wallet/components/markets/PriceChart.tsx",
+      "lines": 50,
+      "size_bytes": 1473
+    },
+    {
+      "path": "linazchain-wallet/components/shared/Card.tsx",
+      "lines": 3,
+      "size_bytes": 229
+    },
+    {
+      "path": "linazchain-wallet/components/trade/PerpGateway.tsx",
+      "lines": 37,
+      "size_bytes": 1612
+    },
+    {
+      "path": "linazchain-wallet/components/trade/TradePanel.tsx",
+      "lines": 62,
+      "size_bytes": 2902
+    },
+    {
+      "path": "linazchain-wallet/components/wallet/ActionButtons.tsx",
+      "lines": 22,
+      "size_bytes": 918
+    },
+    {
+      "path": "linazchain-wallet/components/wallet/BalanceCard.tsx",
+      "lines": 38,
+      "size_bytes": 1651
+    },
+    {
+      "path": "linazchain-wallet/lib/contracts/index.ts",
+      "lines": 8,
+      "size_bytes": 431
+    },
+    {
+      "path": "linazchain-wallet/lib/hooks/useSwapRWA.ts",
+      "lines": 30,
+      "size_bytes": 1148
+    },
+    {
+      "path": "linazchain-wallet/lib/hooks/useWalletData.ts",
+      "lines": 44,
+      "size_bytes": 1110
+    },
+    {
+      "path": "linazchain-wallet/next-env.d.ts",
+      "lines": 5,
+      "size_bytes": 228
+    },
+    {
+      "path": "linazchain-wallet/next.config.js",
+      "lines": 18,
+      "size_bytes": 400
+    },
+    {
+      "path": "linazchain-wallet/next.config.mjs",
+      "lines": 6,
+      "size_bytes": 175
+    },
+    {
+      "path": "linazchain-wallet/package.json",
+      "lines": 47,
+      "size_bytes": 1205
+    },
+    {
+      "path": "linazchain-wallet/postcss.config.mjs",
+      "lines": 8,
+      "size_bytes": 135
+    },
+    {
+      "path": "linazchain-wallet/src/app/layout.tsx",
+      "lines": 35,
+      "size_bytes": 742
+    },
+    {
+      "path": "linazchain-wallet/src/app/page.tsx",
+      "lines": 101,
+      "size_bytes": 4028
+    },
+    {
+      "path": "linazchain-wallet/tailwind.config.ts",
+      "lines": 34,
+      "size_bytes": 945
+    },
+    {
+      "path": "linazchain-wallet/tsconfig.json",
+      "lines": 22,
+      "size_bytes": 579
+    },
+    {
+      "path": "package.json",
+      "lines": 44,
+      "size_bytes": 1256
+    },
+    {
+      "path": "project_code_compilation_20260121_172755.md",
+      "lines": 10553,
+      "size_bytes": 421201
+    },
+    {
+      "path": "project_code_compilation_20260121_173639.md",
+      "lines": 21062,
+      "size_bytes": 841459
+    },
+    {
+      "path": "project_code_compilation_20260121_231801.md",
+      "lines": 43350,
+      "size_bytes": 1723053
+    },
+    {
+      "path": "project_code_compilation_20260202_141509.md",
+      "lines": 2030,
+      "size_bytes": 70064
+    },
+    {
+      "path": "run-e2e.sh",
+      "lines": 37,
+      "size_bytes": 975
+    },
+    {
+      "path": "scripts/activateSecurity.ts",
+      "lines": 15,
+      "size_bytes": 557
+    },
+    {
+      "path": "scripts/addUSDY.ts",
+      "lines": 32,
+      "size_bytes": 1318
+    },
+    {
+      "path": "scripts/checkSecuritySettings.ts",
+      "lines": 21,
+      "size_bytes": 809
+    },
+    {
+      "path": "scripts/checkTreasury.ts",
+      "lines": 26,
+      "size_bytes": 1039
+    },
+    {
+      "path": "scripts/deploy.ts",
+      "lines": 63,
+      "size_bytes": 2667
+    },
+    {
+      "path": "scripts/deployFinalRouter.ts",
+      "lines": 19,
+      "size_bytes": 718
+    },
+    {
+      "path": "scripts/deployHardened.ts",
+      "lines": 24,
+      "size_bytes": 845
+    },
+    {
+      "path": "scripts/deployMocks.ts",
+      "lines": 14,
+      "size_bytes": 585
+    },
+    {
+      "path": "scripts/deployPhase0Final.ts",
+      "lines": 25,
+      "size_bytes": 887
+    },
+    {
+      "path": "scripts/deployPhase1.ts",
+      "lines": 41,
+      "size_bytes": 1809
+    },
+    {
+      "path": "scripts/deploySecurityV1.ts",
+      "lines": 29,
+      "size_bytes": 1177
+    },
+    {
+      "path": "scripts/devHandover.ts",
+      "lines": 47,
+      "size_bytes": 2066
+    },
+    {
+      "path": "scripts/emergencyTankScore.ts",
+      "lines": 18,
+      "size_bytes": 667
+    },
+    {
+      "path": "scripts/executeFinalSwap.ts",
+      "lines": 30,
+      "size_bytes": 1173
+    },
+    {
+      "path": "scripts/finalGreenTest.ts",
+      "lines": 51,
+      "size_bytes": 1959
+    },
+    {
+      "path": "scripts/finalizePhase1.ts",
+      "lines": 44,
+      "size_bytes": 1794
+    },
+    {
+      "path": "scripts/marketReport.ts",
+      "lines": 30,
+      "size_bytes": 1208
+    },
+    {
+      "path": "scripts/phase0Manifest.ts",
+      "lines": 42,
+      "size_bytes": 2093
+    },
+    {
+      "path": "scripts/phase0SwapTest.ts",
+      "lines": 45,
+      "size_bytes": 1917
+    },
+    {
+      "path": "scripts/protocolState.ts",
+      "lines": 30,
+      "size_bytes": 1327
+    },
+    {
+      "path": "scripts/registerAndScore.ts",
+      "lines": 34,
+      "size_bytes": 1065
+    },
+    {
+      "path": "scripts/registerTestAsset.ts",
+      "lines": 19,
+      "size_bytes": 710
+    },
+    {
+      "path": "scripts/setLegitimacy.ts",
+      "lines": 11,
+      "size_bytes": 559
+    },
+    {
+      "path": "scripts/setupBlockedAsset.ts",
+      "lines": 16,
+      "size_bytes": 536
+    },
+    {
+      "path": "scripts/syncRegistry.ts",
+      "lines": 30,
+      "size_bytes": 885
+    },
+    {
+      "path": "scripts/testFullSpotWorkflow.ts",
+      "lines": 46,
+      "size_bytes": 1823
+    },
+    {
+      "path": "scripts/testQuote.ts",
+      "lines": 21,
+      "size_bytes": 980
+    },
+    {
+      "path": "scripts/traceFees.ts",
+      "lines": 26,
+      "size_bytes": 1056
+    },
+    {
+      "path": "scripts/verifyProtocolState.ts",
+      "lines": 25,
+      "size_bytes": 1044
+    },
+    {
+      "path": "start-local-chain.sh",
+      "lines": 5,
+      "size_bytes": 89
+    },
+    {
+      "path": "tailwind.config.ts",
+      "lines": 116,
+      "size_bytes": 3471
+    },
+    {
+      "path": "test/AssetRegistry.test.ts",
+      "lines": 98,
+      "size_bytes": 2708
+    },
+    {
+      "path": "test/FeeModule.test.ts",
+      "lines": 46,
+      "size_bytes": 1533
+    },
+    {
+      "path": "test/LegitimacyModule.test.ts",
+      "lines": 57,
+      "size_bytes": 2100
+    },
+    {
+      "path": "test/TradeRouter.test.ts",
+      "lines": 111,
+      "size_bytes": 3562
+    },
+    {
+      "path": "tsconfig.json",
+      "lines": 28,
+      "size_bytes": 615
+    }
+  ]
+}

@@ -1,97 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── CSS Custom Properties ── */
+/* ─── Design Tokens as CSS Custom Properties ──────────────────────────── */
 :root {
-  --bg-primary: linear-gradient(135deg, #111827 0%, #0f1d2f 100%);
-  --safe-area-top: env(safe-area-inset-top);
-  --safe-area-bottom: env(safe-area-inset-bottom);
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-mono), 'JetBrains Mono', monospace;
+  /* Canvas */
+  --canvas: #1f2022;
+  --bg-base:        #0a0a0a;
+  --bg-surface:     #141414;
+  --bg-elevated:    #1f2022;
+
+  /* Glass — dark glass container spec */
+  --glass-bg:       rgba(20, 20, 20, 0.65);
+  --glass-blur:     blur(20px) saturate(160%);
+  --glass-border:   rgba(255, 255, 255, 0.10);
+  --glass-shadow:   0 25px 50px -12px rgba(0, 0, 0, 0.70);
+  --glass-radius:   28px;
+
+  /* Inner glow — nested elements */
+  --inner-glow:     linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+
+  /* Text */
+  --text-primary:   #f0f0f0;
+  --text-secondary: rgba(255, 255, 255, 0.60);
+  --text-muted:     rgba(255, 255, 255, 0.40);
+
+  /* Edge light */
+  --edge-light:     rgba(255, 255, 255, 0.10);
+
+  /* Status */
+  --profit:         #34d399;
+  --loss:           #f87171;
+  --warning:        #fbbf24;
+  --info:           #60a5fa;
+
+  /* Layout */
+  --nav-height:     64px;
+  --header-height:  56px;
+  --safe-top:       env(safe-area-inset-top, 0px);
+  --safe-bottom:    env(safe-area-inset-bottom, 0px);
 }
 
-/* ── Base ── */
+/* ─── Base ────────────────────────────────────────────────────────────── */
 @layer base {
-  *, *::before, *::after { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html {
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-charcoal-900 text-charcoal-100;
-    background: var(--bg-primary);
-    min-height: 100vh;
+    /* Canvas BG — radial gradient so glass has depth to show */
+    background: #1f2022;
+    
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
     min-height: 100dvh;
-    font-family: var(--font-sans);
     overscroll-behavior: none;
   }
 
-  /* Hide scrollbars globally on mobile */
-  ::-webkit-scrollbar { display: none; }
-  * { scrollbar-width: none; -ms-overflow-style: none; }
-
-  /* Focus styles */
-  :focus-visible {
-    outline: 2px solid theme('colors.azure.500');
-    outline-offset: 2px;
+  .tabular, [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
   }
+
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; }
+
+  :focus-visible {
+    outline: 2px solid rgba(255,255,255,0.40);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button, [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+  }
+
+  button:disabled { cursor: not-allowed; }
 }
 
-/* ── Components ── */
+/* ─── Component Classes ────────────────────────────────────────────────── */
 @layer components {
-  .glass-card {
-    background: linear-gradient(135deg, rgba(30, 51, 43, 0.3) 0%, rgba(15, 29, 47, 0.3) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(113, 156, 138, 0.2);
+
+  /* Primary dark glass container — matches spec exactly */
+  .glass {
+    background:              var(--glass-bg);
+    backdrop-filter:         var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border:                  1px solid var(--glass-border);
+    box-shadow:              var(--glass-shadow);
+    border-radius:           var(--glass-radius);
   }
 
-  .glass-dark {
-    background: rgba(15, 29, 47, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+  /* Lighter glass for nested cards */
+  .glass-light {
+    background:              rgba(255, 255, 255, 0.04);
+    backdrop-filter:         blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border:                  1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:              0 8px 24px rgba(0, 0, 0, 0.40);
+    border-radius:           16px;
   }
 
-  .hover-lift {
-    @apply transition-transform duration-200 hover:-translate-y-0.5;
+  /* Navigation glass */
+  .glass-nav {
+    background:              rgba(10, 10, 10, 0.90);
+    backdrop-filter:         blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-top:              1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .active-press {
-    @apply transition-transform duration-75 active:scale-95;
+  /* Inner glow overlay — apply to ::before of child elements */
+  .inner-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--inner-glow);
+    border-radius: inherit;
+    pointer-events: none;
   }
 
-  /* Safe area helpers */
-  .safe-top    { padding-top: env(safe-area-inset-top); }
-  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  /* Safe area utilities */
+  .pt-safe  { padding-top:    var(--safe-top);    }
+  .pb-safe  { padding-bottom: var(--safe-bottom); }
+  .pb-nav   { padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px); }
 
-  /* Shimmer skeleton animation */
+  /* Shimmer skeleton */
   .shimmer {
-    background: linear-gradient(90deg,
-      rgba(30, 41, 59, 0) 0%,
-      rgba(30, 41, 59, 0.8) 50%,
-      rgba(30, 41, 59, 0) 100%
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.04) 0%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.04) 100%
     );
     background-size: 200% 100%;
-    animation: shimmer 2s infinite linear;
+    animation: shimmer 1.6s ease-in-out infinite;
   }
+
+  /* Status utilities */
+  .text-profit { color: var(--profit); }
+  .text-loss   { color: var(--loss);   }
+  .bg-profit   { background: rgba(52,211,153,0.12);  }
+  .bg-loss     { background: rgba(248,113,113,0.12); }
 }
 
-/* ── Utilities ── */
+/* ─── Keyframes ───────────────────────────────────────────────────────── */
 @layer utilities {
-  .font-mono { font-family: var(--font-mono); }
-
-  .text-balance { text-wrap: balance; }
-
-  /* Numeric tabular figures for price columns */
-  .tabular { font-variant-numeric: tabular-nums; }
-
-  /* Touch target helper */
-  .touch-target {
-    min-width: 44px;
-    min-height: 44px;
+  @keyframes shimmer {
+    0%   { background-position:  200% 0; }
+    100% { background-position: -200% 0; }
   }
+  @keyframes fade-in  { from { opacity:0 } to { opacity:1 } }
+  @keyframes fade-up  { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:translateY(0) } }
+  @keyframes fade-down{ from { opacity:0; transform:translateY(-12px)} to { opacity:1; transform:translateY(0) } }
+  @keyframes slide-up { from { transform:translateY(100%) } to { transform:translateY(0) } }
+  @keyframes scale-in { from { opacity:0; transform:scale(0.96) } to { opacity:1; transform:scale(1) } }
+
+  .animate-fade-in   { animation: fade-in   200ms ease-out both; }
+  .animate-fade-up   { animation: fade-up   250ms ease-out both; }
+  .animate-fade-down { animation: fade-down 250ms ease-out both; }
+  .animate-slide-up  { animation: slide-up  300ms cubic-bezier(0,0,0.2,1) both; }
+  .animate-scale-in  { animation: scale-in  200ms cubic-bezier(0.34,1.56,0.64,1) both; }
 }
