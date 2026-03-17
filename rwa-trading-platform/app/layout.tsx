@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { ToastProvider }  from '@/components/ui/Toast';
-import { PwaProvider }    from '@/components/PwaProvider';
-import { ErrorBoundary }  from '@/components/ErrorBoundary';
+import { ToastProvider } from '@/components/ui/Toast';
+import { PwaProvider }   from '@/components/PwaProvider';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { NetworkStatus } from '@/components/NetworkStatus';
 
-const inter         = Inter({ subsets:['latin'], variable:'--font-inter',  display:'swap' });
-const jetbrainsMono = JetBrains_Mono({ subsets:['latin'], variable:'--font-mono', display:'swap' });
+const inter         = Inter({ subsets:['latin'], variable:'--font-inter',  display:'swap', preload:true });
+const jetbrainsMono = JetBrains_Mono({ subsets:['latin'], variable:'--font-mono', display:'swap', preload:false });
 
 export const metadata: Metadata = {
   title:       'Linaz — RWA Trading',
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PwaProvider>
           <ToastProvider>
             <ErrorBoundary>
+              <NetworkStatus />
               {children}
             </ErrorBoundary>
           </ToastProvider>

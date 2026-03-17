@@ -1,2 +1,2 @@
-export { Skeleton, SkeletonAssetRow } from './Skeleton';
-export type { SkeletonProps }         from './Skeleton';
+export { Skeleton, SkeletonAssetRow, SkeletonBalanceCard, SkeletonNewsCard, SkeletonPositionCard } from './Skeleton';
+export { default } from './Skeleton';

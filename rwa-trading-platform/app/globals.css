@@ -4,48 +4,35 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Design Tokens as CSS Custom Properties ──────────────────────────── */
 :root {
-  /* Canvas */
-  --canvas: #1f2022;
-  --bg-base:        #0a0a0a;
-  --bg-surface:     #141414;
-  --bg-elevated:    #1f2022;
-
-  /* Glass — dark glass container spec */
+  --canvas:         #1f2022;
+  --bg-base:        #1f2022;
+  --bg-surface:     #353839;
+  --bg-elevated:    #555555;
   --glass-bg:       rgba(20, 20, 20, 0.65);
   --glass-blur:     blur(20px) saturate(160%);
   --glass-border:   rgba(255, 255, 255, 0.10);
   --glass-shadow:   0 25px 50px -12px rgba(0, 0, 0, 0.70);
   --glass-radius:   28px;
-
-  /* Inner glow — nested elements */
-  --inner-glow:     linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
-
-  /* Text */
   --text-primary:   #f0f0f0;
   --text-secondary: rgba(255, 255, 255, 0.60);
   --text-muted:     rgba(255, 255, 255, 0.40);
-
-  /* Edge light */
   --edge-light:     rgba(255, 255, 255, 0.10);
-
-  /* Status */
-  --profit:         #34d399;
-  --loss:           #f87171;
-  --warning:        #fbbf24;
-  --info:           #60a5fa;
-
-  /* Layout */
-  --nav-height:     64px;
-  --header-height:  56px;
-  --safe-top:       env(safe-area-inset-top, 0px);
-  --safe-bottom:    env(safe-area-inset-bottom, 0px);
+  --border-subtle:  rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong:  rgba(255, 255, 255, 0.18);
+  --profit:  #34d399;
+  --loss:    #f87171;
+  --warning: #fbbf24;
+  --info:    #60a5fa;
+  --nav-height:    64px;
+  --header-height: 56px;
+  --safe-top:    env(safe-area-inset-top,    0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* ─── Base ────────────────────────────────────────────────────────────── */
 @layer base {
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
   html {
     -webkit-tap-highlight-color: transparent;
@@ -55,9 +42,8 @@
   }
 
   body {
-    /* Canvas BG — radial gradient so glass has depth to show */
-    background: #1f2022;
-    
+    background: var(--canvas);
+    background-attachment: fixed;
     color: var(--text-primary);
     font-family: 'Inter', system-ui, sans-serif;
     min-height: 100dvh;
@@ -69,7 +55,7 @@
     font-feature-settings: 'tnum' 1;
   }
 
-  ::-webkit-scrollbar { display: none; }
+  ::-webkit-scrollbar { display:none; }
   * { scrollbar-width: none; }
 
   :focus-visible {
@@ -83,14 +69,12 @@
     -webkit-user-select: none;
     cursor: pointer;
   }
-
   button:disabled { cursor: not-allowed; }
+
+  img { transition: opacity 300ms ease; }
 }
 
-/* ─── Component Classes ────────────────────────────────────────────────── */
 @layer components {
-
-  /* Primary dark glass container — matches spec exactly */
   .glass {
     background:              var(--glass-bg);
     backdrop-filter:         var(--glass-blur);
@@ -100,73 +84,76 @@
     border-radius:           var(--glass-radius);
   }
 
-  /* Lighter glass for nested cards */
   .glass-light {
-    background:              rgba(255, 255, 255, 0.04);
+    background:              rgba(255,255,255,0.04);
     backdrop-filter:         blur(12px) saturate(140%);
     -webkit-backdrop-filter: blur(12px) saturate(140%);
-    border:                  1px solid rgba(255, 255, 255, 0.08);
-    box-shadow:              0 8px 24px rgba(0, 0, 0, 0.40);
+    border:                  1px solid var(--border-subtle);
     border-radius:           16px;
   }
 
-  /* Navigation glass */
   .glass-nav {
-    background:              rgba(10, 10, 10, 0.90);
+    background:              rgba(20,20,20,0.92);
     backdrop-filter:         blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border-top:              1px solid rgba(255, 255, 255, 0.08);
+    border-top:              1px solid var(--border-subtle);
   }
 
-  /* Inner glow overlay — apply to ::before of child elements */
-  .inner-glow::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--inner-glow);
-    border-radius: inherit;
-    pointer-events: none;
-  }
-
-  /* Safe area utilities */
   .pt-safe  { padding-top:    var(--safe-top);    }
   .pb-safe  { padding-bottom: var(--safe-bottom); }
   .pb-nav   { padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px); }
 
-  /* Shimmer skeleton */
   .shimmer {
     background: linear-gradient(
       90deg,
       rgba(255,255,255,0.04) 0%,
-      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.09) 50%,
       rgba(255,255,255,0.04) 100%
     );
     background-size: 200% 100%;
-    animation: shimmer 1.6s ease-in-out infinite;
+    animation: shimmer 1.8s ease-in-out infinite;
+    transform: translateZ(0);
+    will-change: background-position;
   }
 
-  /* Status utilities */
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer { animation:none; background:rgba(255,255,255,0.06); }
+  }
+
   .text-profit { color: var(--profit); }
   .text-loss   { color: var(--loss);   }
   .bg-profit   { background: rgba(52,211,153,0.12);  }
   .bg-loss     { background: rgba(248,113,113,0.12); }
+
+  .offline-banner {
+    position: fixed; top:0; left:0; right:0; z-index:999;
+    font-size:12px; font-weight:600; text-align:center;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 16px 6px;
+    animation: slide-down 200ms ease;
+  }
 }
 
-/* ─── Keyframes ───────────────────────────────────────────────────────── */
 @layer utilities {
-  @keyframes shimmer {
-    0%   { background-position:  200% 0; }
-    100% { background-position: -200% 0; }
-  }
-  @keyframes fade-in  { from { opacity:0 } to { opacity:1 } }
-  @keyframes fade-up  { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:translateY(0) } }
-  @keyframes fade-down{ from { opacity:0; transform:translateY(-12px)} to { opacity:1; transform:translateY(0) } }
-  @keyframes slide-up { from { transform:translateY(100%) } to { transform:translateY(0) } }
-  @keyframes scale-in { from { opacity:0; transform:scale(0.96) } to { opacity:1; transform:scale(1) } }
+  @keyframes shimmer    { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  @keyframes fade-in    { from{opacity:0} to{opacity:1} }
+  @keyframes fade-up    { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fade-down  { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes slide-up   { from{transform:translateY(100%)} to{transform:translateY(0)} }
+  @keyframes slide-down { from{transform:translateY(-8px);opacity:0} to{transform:translateY(0);opacity:1} }
+  @keyframes scale-in   { from{opacity:0;transform:scale(0.97)} to{opacity:1;transform:scale(1)} }
+  @keyframes page-enter { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
 
-  .animate-fade-in   { animation: fade-in   200ms ease-out both; }
-  .animate-fade-up   { animation: fade-up   250ms ease-out both; }
-  .animate-fade-down { animation: fade-down 250ms ease-out both; }
-  .animate-slide-up  { animation: slide-up  300ms cubic-bezier(0,0,0.2,1) both; }
-  .animate-scale-in  { animation: scale-in  200ms cubic-bezier(0.34,1.56,0.64,1) both; }
+  .animate-fade-in   { animation: fade-in   180ms ease-out both; }
+  .animate-fade-up   { animation: fade-up   220ms ease-out both; }
+  .animate-fade-down { animation: fade-down 220ms ease-out both; }
+  .animate-slide-up  { animation: slide-up  280ms cubic-bezier(0,0,0.2,1) both; }
+  .animate-scale-in  { animation: scale-in  180ms cubic-bezier(0.34,1.56,0.64,1) both; }
+
+  /* Staggered list animations */
+  .stagger > *:nth-child(1) { animation-delay:0ms;   }
+  .stagger > *:nth-child(2) { animation-delay:40ms;  }
+  .stagger > *:nth-child(3) { animation-delay:80ms;  }
+  .stagger > *:nth-child(4) { animation-delay:120ms; }
+  .stagger > *:nth-child(5) { animation-delay:160ms; }
+  .stagger > *:nth-child(6) { animation-delay:200ms; }
 }

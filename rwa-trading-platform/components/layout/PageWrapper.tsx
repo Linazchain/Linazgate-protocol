@@ -10,11 +10,12 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
   children, hasHeader=true, hasNav=true, scrollable=true, className='', style,
 }) => (
   <main
-    className={['min-h-dvh w-full', scrollable?'overflow-y-auto':'overflow-hidden', className].filter(Boolean).join(' ')}
+    className={['min-h-dvh w-full animate-fade-up', scrollable?'overflow-y-auto':'overflow-hidden', className].filter(Boolean).join(' ')}
     style={{
-      backgroundColor: 'transparent',  // canvas shows through from body
-      paddingTop:    hasHeader ? 'calc(56px + env(safe-area-inset-top, 0px))' : 'env(safe-area-inset-top, 0px)',
+      backgroundColor: 'transparent',
+      paddingTop:    hasHeader ? 'calc(56px + env(safe-area-inset-top, 0px))'  : 'env(safe-area-inset-top, 0px)',
       paddingBottom: hasNav    ? 'calc(64px + env(safe-area-inset-bottom, 0px) + 16px)' : 'env(safe-area-inset-bottom, 0px)',
+      animationDuration: '200ms',
       ...style,
     }}
   >

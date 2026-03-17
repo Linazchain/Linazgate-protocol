@@ -1,12 +1,11 @@
 import { create } from 'zustand';
-import type { Portfolio } from '@/types/portfolio';
 import { MOCK_PORTFOLIO } from '@/lib/mock-data';
 
 interface PortfolioState {
-  portfolio:   Portfolio;
-  isLoading:   boolean;
-  error:       string | null;
-  refresh:     () => Promise<void>;
+  portfolio:  typeof MOCK_PORTFOLIO;
+  isLoading:  boolean;
+  error:      string | null;
+  refresh:    () => Promise<void>;
 }
 
 export const usePortfolioStore = create<PortfolioState>((set) => ({
@@ -16,8 +15,11 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
 
   refresh: async () => {
     set({ isLoading: true, error: null });
-    // Simulate network latency — replace with real API call
-    await new Promise(r => setTimeout(r, 600));
-    set({ portfolio: MOCK_PORTFOLIO, isLoading: false });
+    try {
+      await new Promise(r => setTimeout(r, 600));
+      set({ portfolio: MOCK_PORTFOLIO, isLoading: false });
+    } catch (err) {
+      set({ isLoading: false, error: (err as Error).message });
+    }
   },
 }));
