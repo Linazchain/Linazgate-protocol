@@ -22,7 +22,7 @@ const isToday = (ts: number) => {
 };
 
 export default function NotificationsPage() {
-  const { notifications, unreadCount, markRead, markAllRead, removeNotification } = useUserStore();
+  const { notifications, unreadCount, markRead, markAllRead, removeNotif } = useUserStore();
 
   const today   = notifications.filter(n => isToday(n.timestamp));
   const earlier = notifications.filter(n => !isToday(n.timestamp));
@@ -61,7 +61,7 @@ export default function NotificationsPage() {
           {today.map(n => (
             <NotificationCard
               key={n.id} notif={n}
-              onRead={markRead} onRemove={removeNotification}
+              onRead={markRead} onRemove={removeNotif}
             />
           ))}
         </>
@@ -78,7 +78,7 @@ export default function NotificationsPage() {
           {earlier.map(n => (
             <NotificationCard
               key={n.id} notif={n}
-              onRead={markRead} onRemove={removeNotification}
+              onRead={markRead} onRemove={removeNotif}
             />
           ))}
         </>

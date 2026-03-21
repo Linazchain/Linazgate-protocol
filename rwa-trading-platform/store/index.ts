@@ -7,3 +7,4 @@ export { useDiscoverStore }  from './slices/discoverSlice';
 export { useUserStore }      from './slices/userSlice';
 export { useRampStore }      from './slices/rampSlice';
 export { useAuthStore }      from './slices/authSlice';
+export { useChainStore }     from './slices/chainSlice';
