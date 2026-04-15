@@ -1,34 +1,18 @@
-export interface Balance {
-  asset:       string;   // asset ID
-  symbol:      string;
-  free:        number;   // available to trade
-  locked:      number;   // in open orders
-  total:       number;
-  valueUsdt:   number;
-  valueLocal:  number;   // in user's local currency
+export interface PortfolioBalance {
+  asset: string; free: number; locked: number; total: number; usd: number;
 }
-
-export interface Position {
-  id:            string;
-  assetId:       string;
-  symbol:        string;
-  quantity:      number;
-  avgEntryPrice: number;
-  currentPrice:  number;
-  valueUsdt:     number;
-  pnl:           number;
-  pnlPct:        number;
-  openedAt:      number;
+export interface PortfolioPosition {
+  assetId: string; symbol: string; name: string;
+  quantity: number; avgCost: number; currentPrice: number;
+  value: number; pnl: number; pnlPct: number; allocation: number; color: string;
 }
-
 export interface Portfolio {
-  totalValueUsdt:  number;
-  totalValueLocal: number;
-  pnl24h:          number;
-  pnl24hPct:       number;
-  pnl7d:           number;
-  pnl30d:          number;
-  positions:       Position[];
-  balances:        Balance[];
-  updatedAt:       number;
+  totalValueUsdt: number;
+  totalValueLocal?: number;   // <-- add this line
+  pnl24h: number;
+  pnl24hPct: number;
+  pnl7d: number;
+  pnl30d: number;
+  balances: PortfolioBalance[];
+  positions: PortfolioPosition[];
 }

@@ -1,3 +1,5 @@
-export default function TxLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+'use client';
+import { AppShell } from '@/components/layout';
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <AppShell headerVariant="page" headerTitle="Transaction">{children}</AppShell>;
 }

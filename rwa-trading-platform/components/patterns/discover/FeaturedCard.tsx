@@ -15,7 +15,7 @@ export const FeaturedCard: React.FC<FeaturedCardProps> = ({ listing: l }) => {
   const router = useRouter();
   return (
     <button
-      onClick={() => router.push(`/asset/${l.assetId}`)}
+      onClick={() => router.push(`/promo/${l.id}`)}
       className="flex-shrink-0 w-64 p-4 rounded-2xl text-left transition-all active:scale-[0.97]"
       style={{
         background:           'rgba(20,20,20,0.70)',
@@ -25,7 +25,7 @@ export const FeaturedCard: React.FC<FeaturedCardProps> = ({ listing: l }) => {
       }}
     >
       <div className="flex items-start justify-between mb-3">
-        <AssetIcon symbol={l.iconSymbol} color={l.iconColor} size="md" />
+        <AssetIcon symbol={l.assetSymbol} color={l.assetColor} size="md" />
         <div className="flex gap-1.5">
           {l.isNew && (
             <span className="px-2 py-0.5 rounded-lg text-xs font-semibold flex items-center gap-1"
@@ -56,7 +56,7 @@ export const FeaturedCard: React.FC<FeaturedCardProps> = ({ listing: l }) => {
         ) : <div />}
         <div className="text-right">
           <Text variant="micro" color="tertiary">TVL</Text>
-          <Text variant="smallSemi" color="primary" numeric>{fmtTvl(l.totalValue)}</Text>
+          <Text variant="smallSemi" color="primary" numeric>{fmtTvl(l.totalValue ?? 0)}</Text>
         </div>
       </div>
 

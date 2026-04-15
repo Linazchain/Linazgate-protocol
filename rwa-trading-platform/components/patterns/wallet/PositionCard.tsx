@@ -22,14 +22,14 @@ export const PositionCard: React.FC<PositionCardProps> = ({ position: p, totalVa
       {/* Top row — identity + value */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2.5">
-          <AssetIcon symbol={p.iconSymbol} color={p.iconColor} size="md" />
+          <AssetIcon symbol={p.iconSymbol ?? "DEFAULT"} color={p.iconColor ?? "#6B7280"} size="md" />
           <div>
             <Text variant="smallSemi" color="primary">{p.symbol}</Text>
             <Text variant="micro"     color="tertiary">{p.name}</Text>
           </div>
         </div>
         <div className="text-right">
-          <Text variant="smallSemi" color="primary" numeric>${fmt(p.valueUsdt)}</Text>
+          <Text variant="smallSemi" color="primary" numeric>${fmt(p.valueUsdt ?? 0)}</Text>
           <Text variant="micro"     color="tertiary" numeric>{fmt(p.quantity, 6)} {p.symbol}</Text>
         </div>
       </div>
@@ -42,7 +42,7 @@ export const PositionCard: React.FC<PositionCardProps> = ({ position: p, totalVa
         </div>
         <div className="h-1 rounded-full overflow-hidden" style={{ background:'rgba(255,255,255,0.08)' }}>
           <div className="h-full rounded-full transition-all"
-            style={{ width:`${p.allocation}%`, background: p.iconColor }} />
+            style={{ width:`${p.allocation}%`, background: p.iconColor ?? "#6B7280" }} />
         </div>
       </div>
 

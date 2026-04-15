@@ -1,37 +1,20 @@
-/**
- * Wallet types — balances, positions, transactions.
- */
-
-export type TxType    = 'deposit' | 'withdraw' | 'trade' | 'swap';
-export type TxStatus  = 'completed' | 'pending' | 'failed';
-export type TxFilter  = 'all' | TxType;
-
+export type TxType   = 'deposit' | 'withdraw' | 'trade' | 'swap';
+export type TxStatus = 'completed' | 'pending' | 'failed';
 export interface Transaction {
-  id:        string;
-  type:      TxType;
-  status:    TxStatus;
-  assetId:   string;
-  symbol:    string;
-  amount:    number;      // asset units
-  valueUsdt: number;      // USDT value at time of tx
-  fee:       number;      // USDT fee
-  hash?:     string;      // on-chain tx hash if applicable
-  note?:     string;      // e.g. "Swap BTC → ETH"
-  timestamp: number;
+  id: string; type: TxType; status: TxStatus;
+  assetId: string; symbol: string; amount: number;
+  valueUsdt: number; fee: number; timestamp: number;
+  txHash?: string; note?: string;
 }
-
 export interface WalletPosition {
-  assetId:      string;
-  symbol:       string;
-  name:         string;
-  iconSymbol:   string;
-  iconColor:    string;
-  quantity:     number;
-  avgCost:      number;   // avg buy price USDT
-  currentPrice: number;
-  valueUsdt:    number;
-  costBasis:    number;
-  pnl:          number;   // unrealized PNL USDT
-  pnlPct:       number;
-  allocation:   number;   // % of total portfolio
+  iconSymbol?: string;
+  iconColor?: string;
+  valueUsdt?: number;
+  assetId: string; symbol: string; name: string;
+  quantity: number; avgCost: number; currentPrice: number;
+  value: number; pnl: number; pnlPct: number;
+  allocation: number; color: string;
 }
+export type Position = WalletPosition;
+
+export type TxFilter = "all" | "sent" | "received" | "swap" | "stake" | "deposit" | "withdraw" | "trade";

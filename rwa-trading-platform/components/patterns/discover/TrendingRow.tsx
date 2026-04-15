@@ -25,7 +25,7 @@ export const TrendingRow: React.FC<TrendingRowProps> = ({ asset: a, rank }) => {
         #{rank}
       </span>
 
-      <AssetIcon symbol={a.iconSymbol} color={a.iconColor} size="md" />
+      <AssetIcon symbol={a.iconSymbol} color={a.iconColor ?? "#0f1012"} size="md" />
 
       <div className="flex-1 min-w-0">
         <Text variant="smallSemi" color="primary">{a.symbol}</Text>
@@ -35,7 +35,7 @@ export const TrendingRow: React.FC<TrendingRowProps> = ({ asset: a, rank }) => {
       <div className="text-right flex-shrink-0">
         <Text variant="smallSemi" color="primary" numeric>{fmt(a.price)}</Text>
         <div className="flex justify-end mt-0.5">
-          <ChangeIndicator value={a.changePct7d} size="sm" />
+          <ChangeIndicator value={a.changePct7d ?? 0} size="sm" />
         </div>
       </div>
     </button>

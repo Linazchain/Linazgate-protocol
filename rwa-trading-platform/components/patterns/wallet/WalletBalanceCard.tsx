@@ -48,7 +48,7 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
       <Spacer size="2" />
       <Text variant="display" color="primary" numeric>{mask(`$${fmt(portfolio.totalValueUsdt)}`)}</Text>
       <Spacer size="1" />
-      <Text variant="small" color="tertiary" numeric>{mask(`≈ ₹${fmt(portfolio.totalValueLocal)}`)}</Text>
+      <Text variant="small" color="tertiary" numeric>{mask(`≈ ₹${fmt(portfolio.totalValueLocal ?? 0)}`)}</Text>
       <Spacer size="1" />
       <div className="flex items-center gap-2">
         <Text variant="caption" color={portfolio.pnl24h >= 0 ? 'profit' : 'loss'} numeric>

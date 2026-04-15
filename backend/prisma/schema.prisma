@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  address       String?  @unique
+  email         String?  @unique
+  kycLevel      Int      @default(0)
+  kycProvider   String?
+  zkNullifier   String?  @unique
+  zkCommitment  String?
+  jurisdiction  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  trades        Trade[]
+  sessions      Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  provider  String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Asset {
+  id               String         @id @default(cuid())
+  tokenAddress     String         @unique
+  name             String
+  symbol           String
+  category         String
+  permissioned     Boolean        @default(false)
+  legitimacyScore  Int            @default(0)
+  riskLevel        String         @default("HIGH")
+  liquiditySources String[]
+  price            Float?
+  volume24h        Float?
+  marketCap        Float?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  priceHistory     PriceHistory[]
+  trades           Trade[]
+}
+
+model PriceHistory {
+  id           String   @id @default(cuid())
+  assetAddress String
+  price        Float
+  volume       Float?
+  timestamp    DateTime @default(now())
+  asset        Asset    @relation(fields: [assetAddress], references: [tokenAddress])
+
+  @@index([assetAddress, timestamp])
+}
+
+model Trade {
+  id           String   @id @default(cuid())
+  txHash       String   @unique
+  userAddress  String
+  assetAddress String
+  tokenIn      String
+  tokenOut     String
+  amountIn     Float
+  amountOut    Float
+  fee          Float
+  blockNumber  Int?
+  status       String   @default("confirmed")
+  timestamp    DateTime @default(now())
+  user         User?    @relation(fields: [userAddress], references: [address])
+  asset        Asset    @relation(fields: [assetAddress], references: [tokenAddress])
+
+  @@index([userAddress])
+  @@index([assetAddress])
+}
+
+model PriceAlert {
+  id           String   @id @default(cuid())
+  userId       String
+  assetAddress String
+  symbol       String
+  targetPrice  Float
+  direction    String   // 'above' | 'below'
+  isTriggered  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+}

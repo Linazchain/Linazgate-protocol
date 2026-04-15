@@ -3,7 +3,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
   IconBellRinging, IconArrowsLeftRight,
-  IconChartLine, IconX,
+  IconChartLine, IconX, IconBell,
 } from '@tabler/icons-react';
 import { Text } from '@/components/primitives';
 import type { AppNotification } from '@/types/user';
@@ -31,7 +31,10 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
   notif: n, onRead, onRemove,
 }) => {
   const router = useRouter();
-  const meta   = TYPE_META[n.type];
+ const meta = TYPE_META[n.type as keyof typeof TYPE_META] || {
+  icon: <IconBell size={16} stroke={1.75} />,
+  color: 'var(--secondary)',
+};
 
   const handlePress = () => {
     onRead(n.id);

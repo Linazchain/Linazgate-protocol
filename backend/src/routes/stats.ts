@@ -1,20 +1,24 @@
-const { Router } = require('express');
-const { prisma } = require('../server');
+import { Router } from 'express';
+import { prisma } from '../server';
 
 const router = Router();
 
-router.get('/', async (req, res) => {
+router.get('/', async (_req: any, res: any) => {
   try {
-    const [totalAssets, totalTrades, totalUsers, totalVolume] = await Promise.all([
-      prisma.asset.count(),
-      prisma.trade.count(),
-      prisma.user.count(),
-      prisma.trade.aggregate({ _sum: { amountIn: true } })
+    const [totalAssets, totalTrades, totalVolume] = await Promise.all([
+      (prisma as any).asset.count(),
+      (prisma as any).trade.count(),
+      (prisma as any).trade.aggregate({ _sum: { amountIn: true } }),
     ]);
-    res.json({ totalAssets, totalTrades, totalUsers, totalVolume: totalVolume._sum.amountIn || 0 });
-  } catch (error) {
+    res.json({
+      totalAssets,
+      totalTrades,
+      totalVolumeUsdt: totalVolume._sum.amountIn ?? 0,
+      timestamp: new Date().toISOString(),
+    });
+  } catch {
     res.status(500).json({ error: 'Failed to fetch stats' });
   }
 });
 
-module.exports = router;
+export default router;

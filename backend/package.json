@@ -1,11 +1,27 @@
 {
   "name": "linazgate-backend",
   "version": "1.0.0",
+  "description": "LinazGate Protocol Backend API",
+  "type": "commonjs",
   "scripts": {
-    "dev": "tsx src/server.ts",
-    "build": "tsc"
+    "dev":   "tsx watch src/server.ts",
+    "build": "tsc --outDir dist",
+    "start": "node dist/server.js"
   },
   "dependencies": {
-    "@prisma/client": "^5.9.1"
+    "@prisma/client": "^5.9.1",
+    "cors":           "^2.8.5",
+    "dotenv":         "^16.3.1",
+    "ethers":         "^6.10.0",
+    "express":        "^4.18.2",
+    "zod":            "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/cors":         "^2.8.17",
+    "@types/express":      "^4.17.21",
+    "@types/node":         "^20.11.5",
+    "prisma":              "^5.9.1",
+    "tsx":                 "^4.7.0",
+    "typescript":          "^5.3.3"
   }
 }

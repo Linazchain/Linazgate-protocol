@@ -97,7 +97,7 @@ export default function WithdrawPage() {
           <Text variant="title" color="primary">Receive Via</Text>
           <Spacer size="3" />
           <PaymentMethodSelector
-            methods={activeQuote.paymentMethods}
+            methods={activeQuote.paymentMethods ?? []}
             selected={selectedMethod}
             onSelect={setSelectedMethod}
           />

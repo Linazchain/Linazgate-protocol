@@ -1,34 +1,51 @@
+
 import { create } from 'zustand';
-import type { Transaction, WalletPosition, TxFilter } from '@/types/wallet';
 import { MOCK_TRANSACTIONS, MOCK_POSITIONS } from '@/lib/mock-data/wallet';
+import type { Transaction, Position } from '@/types/wallet';
 
 interface WalletState {
-  transactions:   Transaction[];
-  positions:      WalletPosition[];
-  txFilter:       TxFilter;
-  isLoading:      boolean;
-  setTxFilter:    (f: TxFilter) => void;
-  filteredTx:     () => Transaction[];
-  refresh:        () => Promise<void>;
+  transactions: Transaction[];
+  positions:    Position[];
+  isLoading:    boolean;
+  error:        string | null;
+  refresh:      (address?: string) => Promise<void>;
 }
 
-export const useWalletStore = create<WalletState>((set, get) => ({
+export const useWalletStore = create<WalletState>((set) => ({
   transactions: MOCK_TRANSACTIONS,
   positions:    MOCK_POSITIONS,
-  txFilter:     'all',
   isLoading:    false,
+  error:        null,
 
-  setTxFilter: (txFilter) => set({ txFilter }),
-
-  filteredTx: () => {
-    const { transactions, txFilter } = get();
-    if (txFilter === 'all') return transactions;
-    return transactions.filter(t => t.type === txFilter);
-  },
-
-  refresh: async () => {
-    set({ isLoading: true });
-    await new Promise(r => setTimeout(r, 500));
-    set({ transactions: MOCK_TRANSACTIONS, positions: MOCK_POSITIONS, isLoading: false });
+  refresh: async (address?: string) => {
+    set({ isLoading: true, error: null });
+    try {
+      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL ?? '';
+      if (address && backendUrl) {
+        const res    = await fetch(`${backendUrl}/api/trades?userAddress=${address}&limit=50`);
+        const trades = await res.json();
+        if (Array.isArray(trades) && trades.length > 0) {
+          // Map backend trades to Transaction type
+          const txs: Transaction[] = trades.map((t: any) => ({
+            id:        t.id,
+            type:      'trade' as const,
+            status:    t.status ?? 'completed',
+            assetId:   t.assetAddress,
+            symbol:    t.asset?.symbol ?? 'UNKNOWN',
+            amount:    t.amountIn,
+            valueUsdt: t.amountIn,
+            fee:       t.fee ?? 0,
+            timestamp: new Date(t.timestamp).getTime(),
+            txHash:    t.txHash,
+          }));
+          set({ transactions: txs, isLoading: false });
+          return;
+        }
+      }
+      // Fallback to mock
+      set({ transactions: MOCK_TRANSACTIONS, positions: MOCK_POSITIONS, isLoading: false });
+    } catch (err) {
+      set({ isLoading: false, error: (err as Error).message, transactions: MOCK_TRANSACTIONS, positions: MOCK_POSITIONS });
+    }
   },
 }));

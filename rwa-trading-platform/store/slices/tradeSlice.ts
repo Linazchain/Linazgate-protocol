@@ -1,8 +1,7 @@
-import { create } from 'zustand';
-import type { Order, Trade, OrderSide, OrderType } from '@/types/trade';
-import { MOCK_OPEN_ORDERS, MOCK_RECENT_TRADES } from '@/lib/mock-data/trades';
 
-export type MarketMode = 'spot' | 'futures' | 'swap';
+import { create } from 'zustand';
+import { MOCK_OPEN_ORDERS, MOCK_RECENT_TRADES } from '@/lib/mock-data/trades';
+import type { Order, Trade, OrderSide, OrderType, MarketMode } from '@/types/trade';
 
 interface TradeState {
   marketMode:   MarketMode;
@@ -10,11 +9,11 @@ interface TradeState {
   openOrders:   Order[];
   recentTrades: Trade[];
   isSubmitting: boolean;
-
   setMarketMode: (m: MarketMode) => void;
-  setOrderType:  (t: OrderType)  => void;
-  cancelOrder:   (id: string)    => void;
-  submitOrder:   (order: Omit<Order, 'id'|'createdAt'|'updatedAt'|'filled'|'status'>) => Promise<void>;
+  setOrderType:  (t: OrderType) => void;
+  submitOrder:   (params: { assetId: string; symbol: string; side: OrderSide; type: OrderType; price: number; quantity: number; total: number }) => Promise<void>;
+  cancelOrder:   (id: string) => void;
+  refreshTrades: (symbol?: string) => Promise<void>;
 }
 
 export const useTradeStore = create<TradeState>((set, get) => ({
@@ -26,34 +25,39 @@ export const useTradeStore = create<TradeState>((set, get) => ({
 
   setMarketMode: (marketMode) => set({ marketMode }),
   setOrderType:  (orderType)  => set({ orderType }),
+  cancelOrder:   (id) => set(s => ({ openOrders: s.openOrders.filter(o => o.id !== id) })),
 
-  cancelOrder: (id) =>
-    set(s => ({
-      openOrders: s.openOrders
-        .map(o => o.id === id ? { ...o, status: 'cancelled' as const } : o)
-        .filter(o => o.status !== 'cancelled'),
-    })),
-
-  submitOrder: async (order) => {
+  submitOrder: async (params) => {
     set({ isSubmitting: true });
     await new Promise(r => setTimeout(r, 600));
-    const filled  = order.type === 'market' ? order.quantity : 0;
-    const status  = order.type === 'market' ? 'filled' as const : 'open' as const;
-    const newOrder: Order = {
-      ...order, id: `ord-${Date.now()}`,
-      filled, status, createdAt: Date.now(), updatedAt: Date.now(),
-    };
-    if (order.type === 'market') {
-      const trade: Trade = {
-        id: `t-${Date.now()}`, assetId: order.assetId,
-        symbol: order.symbol, side: order.side,
-        price: order.price, quantity: order.quantity,
-        total: order.total, timestamp: Date.now(),
-      };
-      set(s => ({ recentTrades: [trade, ...s.recentTrades.slice(0, 9)] }));
-    } else {
-      set(s => ({ openOrders: [newOrder, ...s.openOrders] }));
-    }
-    set({ isSubmitting: false });
+    set(s => ({
+      isSubmitting: false,
+      openOrders: [{
+        id:        `ord-${Date.now()}`,
+        assetId:   params.assetId,
+        symbol:    params.symbol,
+        side:      params.side,
+        type:      params.type,
+        status:    'open',
+        price:     params.price,
+        quantity:  params.quantity,
+        filled:    0,
+        total:     params.total,
+        timestamp: Date.now(),
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      }, ...s.openOrders],
+    }));
+  },
+
+  refreshTrades: async (symbol?: string) => {
+    try {
+      const url = symbol
+        ? `/api/market/trades?symbol=${symbol}&limit=20`
+        : `/api/market/trades?symbol=BTC&limit=20`;
+      const res  = await fetch(url);
+      const { data } = await res.json();
+      if (data?.length) set({ recentTrades: data });
+    } catch {}
   },
 }));

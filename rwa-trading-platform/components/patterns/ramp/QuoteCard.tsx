@@ -82,7 +82,7 @@ export const QuoteCard: React.FC<QuoteCardProps> = ({
       {/* Payment methods */}
       <Spacer size="2" />
       <div className="flex flex-wrap gap-1.5">
-        {q.paymentMethods.map(m => (
+        {(q.paymentMethods ?? []).map(m => (
           <span key={m} className="px-2 py-0.5 rounded text-xs"
             style={{ background:'rgba(255,255,255,0.06)', color:'var(--text-muted)' }}>
             {m.replace('_', ' ')}

@@ -1,9 +1,5 @@
+'use client';
 import { AppShell } from '@/components/layout';
-
-export default function SettingsLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <AppShell headerVariant="page" headerTitle="Settings" hideNav={false}>
-      {children}
-    </AppShell>
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <AppShell headerVariant="page" headerTitle="Settings">{children}</AppShell>;
 }

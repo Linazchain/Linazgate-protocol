@@ -1,19 +1,10 @@
-/**
- * Discover store — news, featured, yield, categories, trending.
- *
- * Principle 8: Components read from here. Never from API directly.
- * Phase 8: replace refresh() with real API calls to
- *   lib/api/news.ts, lib/api/coingecko.ts, lib/api/binance.ts
- */
+
 import { create } from 'zustand';
-import type {
-  NewsPost, FeaturedListing, YieldOpportunity,
-  CategoryCard, TrendingAsset, RwaCategory,
-} from '@/types/discover';
 import {
   MOCK_NEWS, MOCK_FEATURED, MOCK_YIELD,
   MOCK_CATEGORIES, MOCK_TRENDING,
 } from '@/lib/mock-data/discover';
+import type { NewsPost, FeaturedListing, YieldOpportunity, RwaCategory, TrendingAsset, CategoryCard } from '@/types/discover';
 
 export type NewsFilter = 'all' | RwaCategory;
 
@@ -25,20 +16,21 @@ interface DiscoverState {
   trending:    TrendingAsset[];
   newsFilter:  NewsFilter;
   isLoading:   boolean;
-
+  lastFetched: number;
   setNewsFilter: (f: NewsFilter) => void;
   filteredNews:  () => NewsPost[];
   refresh:       () => Promise<void>;
 }
 
 export const useDiscoverStore = create<DiscoverState>((set, get) => ({
-  news:       MOCK_NEWS,
-  featured:   MOCK_FEATURED,
-  yield:      MOCK_YIELD,
-  categories: MOCK_CATEGORIES,
-  trending:   MOCK_TRENDING,
-  newsFilter: 'all',
-  isLoading:  false,
+  news:        MOCK_NEWS,
+  featured:    MOCK_FEATURED,
+  yield:       MOCK_YIELD,
+  categories:  MOCK_CATEGORIES,
+  trending:    MOCK_TRENDING,
+  newsFilter:  'all',
+  isLoading:   false,
+  lastFetched: 0,
 
   setNewsFilter: (newsFilter) => set({ newsFilter }),
 
@@ -49,12 +41,19 @@ export const useDiscoverStore = create<DiscoverState>((set, get) => ({
   },
 
   refresh: async () => {
+    const { lastFetched } = get();
+    if (Date.now() - lastFetched < 300000) return; // 5min throttle
     set({ isLoading: true });
-    await new Promise(r => setTimeout(r, 500));
-    set({
-      news: MOCK_NEWS, featured: MOCK_FEATURED,
-      yield: MOCK_YIELD, categories: MOCK_CATEGORIES,
-      trending: MOCK_TRENDING, isLoading: false,
-    });
+    try {
+      const res  = await fetch('/api/news?limit=30');
+      const { data, source } = await res.json();
+      if (data?.length && source !== 'mock') {
+        set({ news: data, isLoading: false, lastFetched: Date.now() });
+      } else {
+        set({ isLoading: false, lastFetched: Date.now() });
+      }
+    } catch {
+      set({ isLoading: false });
+    }
   },
 }));

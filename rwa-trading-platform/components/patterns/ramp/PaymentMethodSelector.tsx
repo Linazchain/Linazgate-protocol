@@ -7,7 +7,7 @@ import {
 import { Text } from '@/components/primitives';
 import type { PaymentMethod } from '@/types/ramp';
 
-const METHOD_META: Record<PaymentMethod, { label: string; icon: React.ReactNode }> = {
+const METHOD_META: Partial<Record<PaymentMethod, { label: string; icon: React.ReactNode }>> = {
   card:          { label:'Card',          icon:<IconCreditCard    size={18} stroke={1.75}/> },
   apple_pay:     { label:'Apple Pay',     icon:<IconBrandApple    size={18} stroke={1.75}/> },
   google_pay:    { label:'Google Pay',    icon:<IconBrandGoogle   size={18} stroke={1.75}/> },
@@ -40,10 +40,10 @@ export const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
             border:     `1px solid ${on ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)'}`,
           }}>
           <span style={{ color: on ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-            {meta.icon}
+            {meta?.icon}
           </span>
           <Text variant="smallMedium" color={on ? 'primary' : 'secondary'} className="flex-1">
-            {meta.label}
+            {meta?.label}
           </Text>
           {on && (
             <span className="w-2 h-2 rounded-full" style={{ background:'var(--text-primary)' }} />

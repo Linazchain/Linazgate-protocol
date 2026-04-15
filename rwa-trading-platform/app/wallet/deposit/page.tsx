@@ -112,7 +112,7 @@ export default function DepositPage() {
           <Text variant="title" color="primary">Payment Method</Text>
           <Spacer size="3" />
           <PaymentMethodSelector
-            methods={activeQuote.paymentMethods}
+            methods={activeQuote.paymentMethods ?? []}
             selected={selectedMethod}
             onSelect={setSelectedMethod}
           />

@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { useTradeStore } from '@/store';
-import type { MarketMode } from '@/store/slices/tradeSlice';
+import type { MarketMode } from '@/types/trade';
 
 const MODES: { id: MarketMode; label: string }[] = [
   { id: 'spot',    label: 'Spot'    },

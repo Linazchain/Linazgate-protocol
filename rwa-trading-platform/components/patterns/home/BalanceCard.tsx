@@ -88,7 +88,7 @@ export const BalanceCard: React.FC<BalanceCardProps> = ({
       </Text>
       <Spacer size="1" />
       <Text variant="small" color="tertiary" numeric>
-        {mask(`≈ ₹${fmt(portfolio.totalValueLocal)}`)}
+        {mask(`≈ ₹${fmt(portfolio.totalValueLocal ?? 0)}`)}
       </Text>
       <Spacer size="4" />
 

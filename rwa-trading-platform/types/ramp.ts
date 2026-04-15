@@ -22,46 +22,46 @@ export type RampDirection = 'deposit' | 'withdraw';
 export type RampStatus    = 'idle' | 'pending' | 'processing' | 'completed' | 'failed';
 
 export type FiatCurrency  = 'USD' | 'EUR' | 'GBP' | 'INR' | 'AED' | 'NGN' | 'KES';
-export type PaymentMethod =
-  | 'card'          // Visa/Mastercard
+
+export type PaymentMethod = 
+  | 'card'
+  | 'bank_transfer'
   | 'apple_pay'
   | 'google_pay'
-  | 'sepa'          // EU bank transfer
-  | 'open_banking'  // UK/EU instant bank
-  | 'upi'           // India
-  | 'mobile_money'  // Africa (M-Pesa, MTN)
-  | 'wire'          // International wire
-  | 'binance_pay';
+  | 'binance_pay'
+  | 'sepa'
+  | 'open_banking'
+  | 'upi'
+  | 'mobile_money'
+  | 'wire';
 
 export interface RampQuote {
-  provider:       RampProvider;
-  direction:      RampDirection;
-  fiatAmount:     number;
-  fiatCurrency:   FiatCurrency;
-  cryptoAmount:   number;
-  cryptoSymbol:   string;
-  rate:           number;
-  fee:            number;
-  feePct:         number;
-  networkFee:     number;
-  totalCost:      number;       // fiatAmount + fee + networkFee
-  estimatedMins:  number;       // estimated completion time
-  paymentMethods: PaymentMethod[];
-}
-
-export interface RampTransaction {
-  id:           string;
-  provider:     RampProvider;
-  direction:    RampDirection;
-  status:       RampStatus;
-  fiatAmount:   number;
+  provider: RampProvider;
+  providerName?: string;
+  providerLogo?: string;
+  direction: RampDirection;
+  fiatAmount: number;
   fiatCurrency: FiatCurrency;
   cryptoAmount: number;
   cryptoSymbol: string;
-  fee:          number;
-  paymentMethod: PaymentMethod;
-  createdAt:    number;
-  completedAt?: number;
-  txHash?:      string;
-  failReason?:  string;
+  rate: number;
+  fee: number;
+  feePct: number;
+  estimatedMins: number;
+  paymentMethods?: PaymentMethod[];   // optional — not always provided
+  isBest?: boolean;
+}
+
+export interface RampTransaction {
+  fee?: number;
+  id: string;
+  provider: RampProvider;
+  direction: RampDirection;
+  fiatAmount: number;
+  fiatCurrency: FiatCurrency;
+  cryptoAmount: number;
+  cryptoSymbol: string;
+  status: 'pending' | 'completed' | 'failed';
+  createdAt: number;
+  paymentMethod?: PaymentMethod;
 }

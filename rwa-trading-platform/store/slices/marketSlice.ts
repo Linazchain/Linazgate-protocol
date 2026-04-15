@@ -1,75 +1,83 @@
-import { create } from 'zustand';
-import type { Asset } from '@/types/asset';
-import { MOCK_ASSETS } from '@/lib/mock-data';
 
-type SortKey = 'name' | 'price' | 'change' | 'volume';
-type SortDir = 'asc' | 'desc';
+import { create } from 'zustand';
+import { MOCK_ASSETS } from '@/lib/mock-data';
+import type { Asset } from '@/types/asset';
+
+type CategoryFilter = string;
+type SortKey        = 'volume24h' | 'changePct24h' | 'price' | 'name';
+type SortDir        = 'asc' | 'desc';
 
 interface MarketState {
-  assets:        Asset[];
-  isLoading:     boolean;
-  error:         string | null;
-  searchQuery:   string;
-  activeCategory: string;
-  sortKey:       SortKey;
-  sortDir:       SortDir;
-
-  setSearch:   (q: string) => void;
-  setCategory: (c: string) => void;
-  setSort:     (key: SortKey, dir?: SortDir) => void;
-  refresh:     () => Promise<void>;
-
-  // Derived — computed from assets + filters
+  assets:         Asset[];
+  isLoading:      boolean;
+  searchQuery:    string;
+  activeCategory: CategoryFilter;
+  sortKey:        SortKey;
+  sortDir:        SortDir;
+  lastFetched:    number;
+  setSearch:      (q: string) => void;
+  setCategory:    (c: CategoryFilter) => void;
+  setSort:        (key: SortKey, dir: SortDir) => void;
   filteredAssets: () => Asset[];
+  refresh:        () => Promise<void>;
 }
 
 export const useMarketStore = create<MarketState>((set, get) => ({
   assets:         MOCK_ASSETS,
   isLoading:      false,
-  error:          null,
   searchQuery:    '',
   activeCategory: 'all',
-  sortKey:        'volume',
+  sortKey:        'volume24h',
   sortDir:        'desc',
+  lastFetched:    0,
 
-  setSearch:   (q) => set({ searchQuery: q }),
-  setCategory: (c) => set({ activeCategory: c }),
-  setSort:     (key, dir) => set(s => ({
-    sortKey: key,
-    sortDir: dir ?? (s.sortKey === key && s.sortDir === 'desc' ? 'asc' : 'desc'),
-  })),
-
-  refresh: async () => {
-    set({ isLoading: true });
-    await new Promise(r => setTimeout(r, 400));
-    set({ assets: MOCK_ASSETS, isLoading: false });
-  },
+  setSearch:   (searchQuery)            => set({ searchQuery }),
+  setCategory: (activeCategory)         => set({ activeCategory }),
+  setSort:     (sortKey, sortDir)       => set({ sortKey, sortDir }),
 
   filteredAssets: () => {
     const { assets, searchQuery, activeCategory, sortKey, sortDir } = get();
-    let result = [...assets];
-
-    if (activeCategory !== 'all') {
-      result = result.filter(a => a.category === activeCategory);
-    }
-
-    if (searchQuery.trim()) {
+    let list = [...assets];
+    if (searchQuery) {
       const q = searchQuery.toLowerCase();
-      result = result.filter(a =>
+      list = list.filter(a =>
         a.symbol.toLowerCase().includes(q) ||
         a.name.toLowerCase().includes(q)
       );
     }
-
-    result.sort((a, b) => {
-      let av = 0, bv = 0;
-      if (sortKey === 'name')   { av = a.name.localeCompare(b.name); return sortDir === 'asc' ? av : -av; }
-      if (sortKey === 'price')  { av = a.price.current;  bv = b.price.current;  }
-      if (sortKey === 'change') { av = a.price.changePct24h; bv = b.price.changePct24h; }
-      if (sortKey === 'volume') { av = a.price.volume24h;   bv = b.price.volume24h;     }
-      return sortDir === 'asc' ? av - bv : bv - av;
+    if (activeCategory && activeCategory !== 'all') {
+      list = list.filter(a => a.category === activeCategory);
+    }
+    list.sort((a, b) => {
+      let va: number | string = 0, vb: number | string = 0;
+      if (sortKey === 'volume24h')    { va = a.price.volume24h;    vb = b.price.volume24h; }
+      if (sortKey === 'changePct24h') { va = a.price.changePct24h; vb = b.price.changePct24h; }
+      if (sortKey === 'price')        { va = a.price.current;      vb = b.price.current; }
+      if (sortKey === 'name')         { va = a.name;               vb = b.name; }
+      if (typeof va === 'string') return sortDir === 'asc' ? va.localeCompare(vb as string) : (vb as string).localeCompare(va);
+      return sortDir === 'asc' ? (va as number) - (vb as number) : (vb as number) - (va as number);
     });
+    return list;
+  },
 
-    return result;
+  refresh: async () => {
+    const { assets, lastFetched } = get();
+    // Throttle — only refetch after 30s
+    if (Date.now() - lastFetched < 30000) return;
+    set({ isLoading: true });
+    try {
+      const symbols = assets.map((a: Asset) => a.symbol).join(',');
+      const res     = await fetch(`/api/market/prices?symbols=${symbols}`);
+      const { data } = await res.json();
+      if (data?.length) {
+        const liveMap = Object.fromEntries(data.map((d: Asset) => [d.symbol, d.price]));
+        const updated = assets.map((a: Asset) => liveMap[a.symbol] ? { ...a, price: liveMap[a.symbol] } : a);
+        set({ assets: updated, isLoading: false, lastFetched: Date.now() });
+      } else {
+        set({ isLoading: false });
+      }
+    } catch {
+      set({ isLoading: false });
+    }
   },
 }));
